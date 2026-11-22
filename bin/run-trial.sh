@@ -54,16 +54,21 @@ fi
 mkdir -p "${LOG_DIR}" "${SNAPSHOT_DIR}"
 echo "モデル: ${MODEL} / 対象: Phase ${FROM}〜${TO} / ログ: ${LOG_DIR}"
 
+# 子セッションのトランスクリプトの置き場（Claude Code はプロジェクトのパスの / と . を - にした名前で保存する）
+TRANSCRIPT_DIR="${HOME}/.claude/projects/$(echo "${ROOT}" | sed 's/[\/.]/-/g')"
+
 phase="${FROM}"
 while [ "${phase}" -le "${TO}" ]; do
   log="${LOG_DIR}/phase${phase}-$(date '+%Y%m%d-%H%M%S').log"
   echo "===== Phase ${phase} 開始 $(date '+%H:%M:%S') ====="
+  session_id="$(uuidgen | tr '[:upper:]' '[:lower:]')"
+  echo "[trial-session] phase=${phase} model=${MODEL} transcript=${TRANSCRIPT_DIR}/${session_id}.jsonl" | tee "${log}"
 
-  claude -p --model "${MODEL}" "$(cat "${PROMPT_FILE}")
+  claude -p --model "${MODEL}" --session-id "${session_id}" "$(cat "${PROMPT_FILE}")
 
 ---
 
-**この実行での対象は Phase ${phase} のみ。**" 2>&1 | tee "${log}"
+**この実行での対象は Phase ${phase} のみ。**" 2>&1 | tee -a "${log}"
 
   # 終了コードでは判定できない（前提条件で止まっても 0 で終わる）ため、マーカーで判定する。
   if grep -q "^\[phase-result\] phase=${phase} status=ok" "${log}"; then
@@ -77,7 +82,7 @@ while [ "${phase}" -le "${TO}" ]; do
   echo >&2
   if grep -q "^\[phase-result\] phase=${phase} status=aborted" "${log}"; then
     echo "Phase ${phase} が中断しました: $(grep "^\[phase-result\]" "${log}" | tail -1)" >&2
-  elif [ "$(wc -l < "${log}")" -le 5 ]; then
+  elif [ "$(wc -l < "${log}")" -le 6 ]; then
     echo "Phase ${phase}: セッションがほとんど何も出力しませんでした（認証切れ・モデル名の誤りなど実行環境側の可能性）。" >&2
   else
     echo "Phase ${phase}: 結果マーカーが見つかりません。" >&2

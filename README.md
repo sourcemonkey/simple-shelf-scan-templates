@@ -20,6 +20,7 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
 .
 ├── CLAUDE.md                  ← キット開発のルール
 ├── .claude/settings.json      ← ヘッドレストライアル用の許可リスト（ルートで起動したとき）
+├── .claude/commands/          ← /simple-shelf-scan-templates-trial（トライアルの実行と洗い出し）
 ├── bin/
 │   ├── run-trial.sh           ← フェーズごとに別セッションでヘッドレス実行
 │   ├── reset-phase.sh         ← my-app/ を Phase N の直前に戻す
@@ -85,7 +86,14 @@ bin/run-trial.sh 3 4
 ```
 
 `CC_TRIAL_MODEL=opus bin/run-trial.sh 2` のようにモデルを指定できます。Sonnet 系は記録に専念し、
-判断が要るものは `patches/issue-*.md` に残ります。
+判断が要るものは `patches/issue-*.md` に残ります。各ログの 1 行目に子セッションのトランスクリプトの場所が入ります。
+
+リポジトリのルートで起動した Claude Code（デスクトップアプリ等）から、実行と結果の洗い出しまでをまとめて行えます
+（リセットは先にご自身で）:
+
+```
+/simple-shelf-scan-templates-trial 1 4
+```
 
 ### 完成したアプリを独立させる
 
