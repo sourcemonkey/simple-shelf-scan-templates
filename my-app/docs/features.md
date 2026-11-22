@@ -1,6 +1,6 @@
 # 機能: 書誌情報の取得とバーコードスキャン
 
-## 書誌情報の取得（Phase 3）
+## 書誌情報の取得
 
 ### 処理（`app/services/bibliographic_lookup.rb`）
 
@@ -45,7 +45,7 @@
   見つかる / 表紙の取得失敗でも蔵書は作られる / 許可外ホスト・http の表紙は取得しない /
   `/lookup` の 4 つの表示 / `scanned_books#create` の登録・422 / 未ログインはログイン画面へ。
 
-## バーコードスキャン（Phase 4。画面 `/scan`）
+## バーコードスキャン（画面 `/scan`）
 
 ### ライブラリ
 
@@ -79,9 +79,9 @@ curl -fsSL -o vendor/javascript/zxing-browser.min.js https://cdn.jsdelivr.net/np
 
 ISBN として処理するときは `navigator.vibrate?.(100)` と短いビープ音（Web Audio。`AudioContext` は
 「カメラを起動」のクリックで作る）で知らせ、`lookup_result` の `src` を `/lookup?isbn=<値>` にする
-（結果カードは Phase 3 のものをそのまま使う）。
+（結果カードは `lookups/_result.html.erb` をそのまま使う）。
 
 ### テスト
 
 - `scans#show`: ログイン時に 200 で、`data-controller="scanner"` と `lookup_result` の枠がある / 未ログインはログイン画面へ。
-- カメラの動作は自動テストしない（Phase 4 の手動確認で扱う）。
+- カメラの動作は自動テストしない（スマホで手動で確かめる）。

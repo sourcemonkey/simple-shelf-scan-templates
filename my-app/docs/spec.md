@@ -47,15 +47,16 @@
 ## 画面とルーティング
 
 レイアウトは Bootstrap の CSS だけを使う（JS は使わない）。ナビバー: 本棚 / スキャン / ISBN で探す /
-手入力で登録 / ログアウト。flash を表示する。文言は日本語。
+手入力で登録 / ログアウト。ナビバーは `navbar-expand`（折りたたまない。開閉に JS が要るため）。
+flash を表示する。文言は日本語。
 
-| メソッド | パス | アクション | 内容 | フェーズ |
-|---|---|---|---|---|
-| GET | `/` | `books#index` | 本棚（新しい順。表紙・書名・著者）。`q` で検索。ページ分割はしない | 2 |
-| * | `/books` | `books` の 7 アクション | 手入力の登録・詳細・編集・削除。`new` は `?isbn=` を初期値にする | 2 |
-| GET | `/lookup` | `lookups#show` | ISBN の入力フォーム。`?isbn=` があれば下に結果カード | 3 |
-| POST | `/scanned_books` | `scanned_books#create` | ISBN だけを受け取り、書誌を取得して登録 | 3 |
-| GET | `/scan` | `scans#show` | バーコードスキャン | 4 |
+| メソッド | パス | アクション | 内容 |
+|---|---|---|---|
+| GET | `/` | `books#index` | 本棚（新しい順。表紙・書名・著者）。`q` で検索。ページ分割はしない |
+| * | `/books` | `books` の 7 アクション | 手入力の登録・詳細・編集・削除。`new` は `?isbn=` を初期値にする |
+| GET | `/lookup` | `lookups#show` | ISBN の入力フォーム。`?isbn=` があれば下に結果カード |
+| POST | `/scanned_books` | `scanned_books#create` | ISBN だけを受け取り、書誌を取得して登録 |
+| GET | `/scan` | `scans#show` | バーコードスキャン |
 
 - `/` 以外の `books` のルートは `resources :books, except: :index` とし、`root "books#index"`。
 - 削除は `button_to`（`data: { turbo_confirm: "削除しますか？" }`）。
@@ -75,6 +76,7 @@
 `scanned_books#create` は書誌を**サーバー側でもう一度取得し**（クライアントから書誌を受け取らない）、
 登録できたら `turbo_stream.replace "lookup_result"` で「登録しました: <書名>」（詳細へのリンク付き）を返す。
 書誌が見つからない・不正な ISBN なら同じ枠に理由を出し、ステータスは 422。
+差し替える中身も `<turbo-frame id="lookup_result">` で囲む（`/scan` が続けて `src` を設定するため）。
 
 ## seeds（`db/seeds.rb`）
 

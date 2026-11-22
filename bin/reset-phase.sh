@@ -42,6 +42,11 @@ fi
 
 # テンプレートへの未コミットの修正は、掃除で消えるので先に見せる。
 changed="$(git -C "${ROOT}" status --porcelain --untracked-files=no -- my-app)"
+# Rails が生成しない置き場の未追跡ファイルは、テンプレートの新規ファイルとみなす。
+untracked="$(git -C "${ROOT}" status --porcelain --untracked-files=all -- \
+  my-app/docs my-app/phases my-app/.claude my-app/docker 'my-app/bin/*.sh' 'my-app/compose*.yaml' \
+  | grep '^??' | grep -v -e '/settings\.local\.json$' || true)"
+changed="$(printf '%s\n%s' "${changed}" "${untracked}" | sed '/^$/d')"
 if [ -n "${changed}" ]; then
   echo "次のテンプレートの変更は未コミットで、リセットすると消えます:"
   printf '%s\n' "${changed}" | sed 's/^/   /'
@@ -92,6 +97,8 @@ if [ -z "${RESTORE}" ]; then
 fi
 
 rsync -a "${RESTORE}/" "${APP_DIR}/"
+# スナップショット内のテンプレートは取得時点の版なので、コミット済みの最新に戻す
+git -C "${ROOT}" checkout -- my-app
 docker compose -f "${APP_DIR}/compose.yaml" up -d --wait db
 cd "${APP_DIR}"
 if command -v mise >/dev/null 2>&1; then

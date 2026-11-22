@@ -19,7 +19,8 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 2. `docker compose up -d --wait db` → `docker compose exec -T db mysql -uapp -papp_password shelf_scan_test -e "SELECT 1"`。
    2 つ目が失敗したら古いボリュームが残っている。`docker compose down -v` をユーザーに依頼して止まる。
 3. `docs/setup.md`「Rails の生成」の 2 コマンドを実行する。
-4. 「追加する gem」のうち Phase 1 のもの（`bcrypt` 以外）を `Gemfile` に足して `bundle install`。
+4. 「追加する gem」のうち `rails-i18n`・`dotenv-rails`・`webmock` を `Gemfile` に足して `bundle install`
+   （`bcrypt` は手順 7 のジェネレータが有効にする。`rexml` は Phase 3）。
 5. 「設定」の表・`.env.example` / `.env`・「HTTPS」をすべて反映する。
 6. `bin/setup-certs.sh` を実行する。
 7. `bin/rails generate authentication` を実行し、`docs/spec.md`「認証」のとおりパスワードリセットを削除し、
@@ -40,7 +41,7 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 
 - [ ] `bin/doctor.sh` が終了コード 0
 - [ ] `config/application.rb` のモジュール名が `ShelfScan`
-- [ ] `docs/setup.md` の Phase 1 の gem と「設定」の表がすべて反映されている
+- [ ] 手順 4 の gem・`bcrypt` と、`docs/setup.md`「設定」の表がすべて反映されている
 - [ ] `.env.example` が追跡対象、`.env` と `certs/*.pem` と `config/master.key` が除外対象（`git check-ignore -v` で確かめる）
 - [ ] パスワードリセット関連のファイル・ルートが残っていない（`bin/rails routes | grep password` が空）
 - [ ] `bin/ci` が終了コード 0

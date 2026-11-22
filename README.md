@@ -47,6 +47,7 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
 | Ruby 4.0.10 | `my-app/.tool-versions`（mise） |
 | Docker Desktop | 開発用 MySQL・本番構成 |
 | mkcert | `brew install mkcert && mkcert -install`（`-install` はご自身で） |
+| mysql-client | mysql2 gem のビルド用。`brew install mysql-client` し、`$(brew --prefix mysql-client)/bin` を PATH に足す |
 | Claude Code | |
 
 `cd my-app && bin/doctor.sh` で検査できます。

@@ -42,6 +42,12 @@ else
   fi
 fi
 
+if command -v mysql_config >/dev/null 2>&1; then
+  ok "mysql_config（mysql2 gem のビルド用）"
+else
+  fail "mysql_config がありません。brew install mysql-client を実行し、\$(brew --prefix mysql-client)/bin を PATH に足してください。"
+fi
+
 for port in 3000 3308; do
   if ! command -v lsof >/dev/null 2>&1; then
     warn "lsof が無いため ${port} 番ポートの空きを検査できません。"
@@ -62,7 +68,7 @@ done
 if [ -f certs/server.pem ]; then
   ok "証明書 certs/server.pem があります"
 else
-  warn "証明書がありません（Phase 1 で bin/setup-certs.sh が作ります）。"
+  warn "証明書がありません（bin/setup-certs.sh で作ります）。"
 fi
 
 exit "${ng}"

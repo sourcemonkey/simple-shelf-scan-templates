@@ -41,13 +41,13 @@ rails _8.1.4.1_ new . --name=shelf_scan --database=mysql --skip --skip-git --ski
 
 ## 追加する gem
 
-| gem | グループ | 目的 | 追加するフェーズ |
-|---|---|---|---|
-| `bcrypt` | 既定 | `has_secure_password`（認証ジェネレータが有効にする） | 1 |
-| `rails-i18n` | 既定 | バリデーションメッセージの日本語化 | 1 |
-| `dotenv-rails` | development, test | `.env` の読み込み | 1 |
-| `webmock` | test | 外部 HTTP の遮断とスタブ | 1 |
-| `rexml` | 既定 | 国立国会図書館サーチの XML 解析（bundled gem のため明示が要る） | 3 |
+| gem | グループ | 目的 |
+|---|---|---|
+| `bcrypt` | 既定 | `has_secure_password`（認証ジェネレータが有効にする） |
+| `rails-i18n` | 既定 | バリデーションメッセージの日本語化 |
+| `dotenv-rails` | development, test | `.env` の読み込み |
+| `webmock` | test | 外部 HTTP の遮断とスタブ |
+| `rexml` | 既定 | 国立国会図書館サーチの XML 解析（bundled gem のため明示が要る） |
 
 ## 設定
 
@@ -70,7 +70,7 @@ DB_PASSWORD=app_password
 GOOGLE_BOOKS_API_KEY=
 ```
 
-`GOOGLE_BOOKS_API_KEY` は Phase 3 で使う（空ならキー無しで呼ぶ）。
+`GOOGLE_BOOKS_API_KEY` は書誌情報の取得で使う（空ならキー無しで呼ぶ）。
 
 ### HTTPS（`config/puma.rb`）
 

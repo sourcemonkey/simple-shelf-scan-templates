@@ -53,5 +53,17 @@
       "Bash(docker compose down -v*)",
       "Bash(docker compose -f compose.production.yaml down -v*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v mise >/dev/null 2>&1 && [ -n \"$CLAUDE_ENV_FILE\" ] && p=\"$(mise bin-paths -C \"$CLAUDE_PROJECT_DIR\" 2>/dev/null | paste -sd: -)\" && [ -n \"$p\" ] && printf 'export PATH=\"%s:$PATH\"\\n' \"$p\" >> \"$CLAUDE_ENV_FILE\"; exit 0"
+          }
+        ]
+      }
+    ]
   }
 }
