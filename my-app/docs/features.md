@@ -65,9 +65,13 @@ curl -fsSL -o vendor/javascript/zxing-browser.min.js https://cdn.jsdelivr.net/np
 
 - 「カメラを起動」「停止」ボタン、`<video>`、状態表示、`<turbo-frame id="lookup_result">`。
 - 「カメラを起動」のクリックで開始する（iOS はユーザー操作が無いとカメラと音を使えない）。
-  `new ZXingBrowser.BrowserMultiFormatReader()` の
-  `decodeFromConstraints({ video: { facingMode: "environment" } }, videoElement, callback)` で連続して読む。
+  `new ZXingBrowser.BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 100 })` の
+  `decodeFromConstraints({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } }, videoElement, callback)`
+  で連続して読む。`hints` は `new Map([[2, [ZXingBrowser.BarcodeFormat.EAN_13]]])`
+  （2 は `POSSIBLE_FORMATS`。UMD 版は `DecodeHintType` を公開しない）。`TRY_HARDER` は付けない（0.2.1 では回転が効かず重くなるだけ）。
   戻り値の `controls.stop()` を「停止」と Stimulus の `disconnect()` で必ず呼ぶ。
+- 起動後、`videoElement.srcObject` の映像トラックの `getCapabilities()` を見て、対応していれば
+  `applyConstraints({ advanced: [{ focusMode: "continuous" }, { zoom: 2 }] })` をかける（zoom は min〜max に収める。失敗は無視）。
 - カメラが使えないときは理由を表示する（`NotAllowedError`: 許可されていない / `NotFoundError`: カメラが無い /
   それ以外: エラー名）。
 
