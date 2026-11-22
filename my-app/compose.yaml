@@ -1,0 +1,29 @@
+# 開発用 MySQL。Rails はホストで動かす。
+name: shelf-scan
+services:
+  db:
+    image: mysql:8.4.13
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: shelf_scan_development
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app_password
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      # テスト DB を開発用 DB と同時に作る（データディレクトリが空のときのみ実行される）
+      - ./docker/mysql/initdb:/docker-entrypoint-initdb.d:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    healthcheck:
+      # TCP で確かめる。初期化中の一時サーバーはソケットだけで待ち受けるため、ソケットの ping だと早く healthy になる
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_password"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

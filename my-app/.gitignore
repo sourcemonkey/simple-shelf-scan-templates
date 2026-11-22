@@ -1,0 +1,18 @@
+.DS_Store
+/.bundle
+/.env
+/.env.production
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/public/assets
+/config/*.key
+/certs/*
+!/certs/.keep
+
+# Claude Code の個人ローカル設定
+/.claude/settings.local.json
+/CLAUDE.local.md

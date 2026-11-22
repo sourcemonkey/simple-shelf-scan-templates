@@ -1,0 +1,31 @@
+# Phase 3: 書誌情報の取得
+
+> **実行場所**: プロジェクトルート。
+
+## 読む docs
+
+`docs/features.md`（「書誌情報の取得」）、`docs/spec.md`（「画面とルーティング」の `/lookup` `/scanned_books` と「結果カード」）。
+
+## 実行手順
+
+1. `Gemfile` に `rexml` を足して `bundle install`。
+2. `app/services/` に `NdlSearchClient`、`GoogleBooksClient`、`BibliographicLookup`、`CoverDownloader`、
+   `ScannedBookRegistration`。
+3. テスト用の応答サンプル（`docs/features.md`「テスト」）。
+4. `LookupsController#show`、`ScannedBooksController#create`、`lookups/_result.html.erb`、ルート。
+   ナビバーに「ISBN で探す」を足し、`books/new` にも `/lookup` へのリンクを置く。
+5. テスト（`docs/features.md`「テスト」の観点すべて）。
+6. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
+7. 実サーバーで 1 回だけ確かめる（ネットワークに接続できる場合のみ）: `bin/rails server` を `run_in_background` で起動し、
+   `curl` で `/session` にログインして Cookie を保存し、`/lookup?isbn=<実在の ISBN>` の HTML に書名が入ることを見る。
+   接続できなければ報告に書いて飛ばす。終わったら `pkill -f "rails server|puma"`。
+
+## 完了基準
+
+- [ ] `docs/features.md` の 5 クラスがあり、HTTP は `Net::HTTP` だけで行っている（HTTP 用の gem が増えていない）
+- [ ] テストで外部に接続していない（`WebMock.disable_net_connect!` のまま通る）
+- [ ] `bin/ci` が終了コード 0
+
+## やらないこと
+
+スキャン画面（Phase 4）。

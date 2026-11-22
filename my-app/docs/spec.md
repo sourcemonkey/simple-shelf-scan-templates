@@ -1,0 +1,87 @@
+# 仕様（モデル・画面・認証）
+
+## 認証
+
+`bin/rails generate authentication`（Rails 8 の認証ジェネレータ）の生成物を使う。利用者は 1 人だが、
+すべての画面でログインを必須にする（ジェネレータの既定のまま。`/up` は Rails 標準で対象外）。
+
+- **パスワードリセットは削除する**（メールを送れないため）: `PasswordsController`、`PasswordsMailer`、
+  `app/views/passwords/`、`app/views/passwords_mailer/`、`resources :passwords` のルート、
+  `test/controllers/passwords_controller_test.rb`、`test/mailers/previews/passwords_mailer_preview.rb`、
+  ログイン画面の「パスワードを忘れた」リンク。
+- ユーザーの作成と変更は rake タスク `bin/rails users:create EMAIL=<email> PASSWORD=<password>`
+  （`lib/tasks/users.rake`）。同じメールアドレスがあればパスワードを更新する。パスワードは 8 文字以上
+  （`User` にバリデーションを足す）。成功・失敗を 1 行で出力し、失敗時は終了コード 1。
+- ログイン後は `/`（本棚）へ。
+
+## モデル
+
+### users / sessions
+
+認証ジェネレータのまま（`email_address`、`password_digest` / `user_id`、`ip_address`、`user_agent`）。
+
+### books（1 レコード＝1 冊）
+
+| カラム | 型 | 制約 | 備考 |
+|---|---|---|---|
+| isbn13 | string(13) | NULL 可・インデックス（一意にしない） | 同じ本を複数冊持てる |
+| title | string | 必須 | |
+| authors | string | | 複数は `、` で連結 |
+| publisher | string | | |
+| published_on | string(10) | | `YYYY` / `YYYY-MM` / `YYYY-MM-DD` |
+| metadata_source | string(10) | 必須・既定 `manual` | `manual` / `ndl` / `google`（`inclusion` で検証） |
+
+- 「必須」は `null: false` とモデルの `presence` の両方。`created_at` にインデックス。
+- `has_one_attached :cover`。JPEG / PNG / WebP、5MB まで（gem を足さず `validate` で検査する）。
+  表示は元画像をそのまま CSS で縮める（variant を使わない）。
+- `isbn13` は保存前に `Isbn.normalize` で正規化する。空なら NULL、正規化できなければ
+  「は正しい ISBN ではありません」のエラー。
+- `scope :search, ->(q)`: `title` / `authors` / `publisher` の部分一致（OR）。`sanitize_sql_like` を通す。
+
+### `Isbn`（`app/models/isbn.rb`。モジュール）
+
+- `Isbn.normalize(value)` → ISBN-13 の文字列か `nil`。ハイフン・空白を除き、ISBN-10（末尾 `X` 可）は
+  チェックディジットを検証して ISBN-13 に変換する。ISBN-13 は 978 / 979 で始まりチェックディジットが正しいこと。
+- `Isbn.valid13?(value)` → 真偽値。
+
+## 画面とルーティング
+
+レイアウトは Bootstrap の CSS だけを使う（JS は使わない）。ナビバー: 本棚 / スキャン / ISBN で探す /
+手入力で登録 / ログアウト。flash を表示する。文言は日本語。
+
+| メソッド | パス | アクション | 内容 | フェーズ |
+|---|---|---|---|---|
+| GET | `/` | `books#index` | 本棚（新しい順。表紙・書名・著者）。`q` で検索。ページ分割はしない | 2 |
+| * | `/books` | `books` の 7 アクション | 手入力の登録・詳細・編集・削除。`new` は `?isbn=` を初期値にする | 2 |
+| GET | `/lookup` | `lookups#show` | ISBN の入力フォーム。`?isbn=` があれば下に結果カード | 3 |
+| POST | `/scanned_books` | `scanned_books#create` | ISBN だけを受け取り、書誌を取得して登録 | 3 |
+| GET | `/scan` | `scans#show` | バーコードスキャン | 4 |
+
+- `/` 以外の `books` のルートは `resources :books, except: :index` とし、`root "books#index"`。
+- 削除は `button_to`（`data: { turbo_confirm: "削除しますか？" }`）。
+
+### 結果カード（`lookups/_result.html.erb`）
+
+`<turbo-frame id="lookup_result">` で囲み、`/lookup` と `/scan` の両方で使う。
+
+| 状況 | 表示 |
+|---|---|
+| 書誌あり・未所持 | 表紙（取得元の URL をそのまま `img` に）・書名・著者・出版社 +「登録」 |
+| 書誌あり・所持済み | 上記 +「登録済みです（N 冊）。もう 1 冊追加しますか？」+「追加する」 |
+| 書誌なし | 「見つかりませんでした」+「手入力で登録」（`/books/new?isbn=<isbn13>`。`data-turbo-frame="_top"`） |
+| ISBN として不正 | 「ISBN として正しくありません」 |
+
+「登録」「追加する」は `button_to scanned_books_path, params: { isbn: }`。
+`scanned_books#create` は書誌を**サーバー側でもう一度取得し**（クライアントから書誌を受け取らない）、
+登録できたら `turbo_stream.replace "lookup_result"` で「登録しました: <書名>」（詳細へのリンク付き）を返す。
+書誌が見つからない・不正な ISBN なら同じ枠に理由を出し、ステータスは 422。
+
+## seeds（`db/seeds.rb`）
+
+`find_or_create_by!` で何度実行しても同じ状態にする（`bin/ci` が test 環境で `db:seed:replant` を実行する）。
+
+- ユーザー: `owner@example.com` / `password123`
+- 蔵書 3 冊（`metadata_source: "manual"`、ISBN・表紙なし）: 『吾輩は猫である』夏目漱石、
+  『羅生門』芥川龍之介、『自作の同人誌』
+
+fixtures（`test/fixtures/`）のユーザーは `one`（ジェネレータの生成物）を使い、蔵書は `books.yml` に 2 冊置く。
