@@ -31,6 +31,11 @@ gem install rails -v 8.1.4.1 --no-document
 rails _8.1.4.1_ new . --name=shelf_scan --database=mysql --skip --skip-git --skip-kamal --skip-thruster --skip-solid --skip-action-mailbox --skip-action-text --skip-action-cable --skip-jbuilder --skip-system-test --skip-ci
 ```
 
+`locale` が `US-ASCII`（`LANG` 未設定）だと、日本語を含む `.gitignore` への追記で `invalid byte sequence in US-ASCII` になり、
+生成が途中で止まる（残った `bin/rails` が `rails new` を横取りして再実行も失敗する）。
+その場合は生成物を消して、`LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8` を前置して最初からやり直す。
+以降の `bin/rails` / `bundle` も同様。
+
 | オプション | 無いとどうなるか |
 |---|---|
 | `--skip` | 既存のテンプレートファイルとの衝突で上書き確認が出て止まる |
