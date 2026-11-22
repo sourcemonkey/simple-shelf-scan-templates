@@ -12,7 +12,7 @@
 
    | フェーズ | 期待 |
    |---|---|
-   | 1 | `my-app/Gemfile` が**無い**。`docker volume ls --filter name=shelf-scan_db-data --quiet` が 0 行 |
+   | 1 | `my-app/Gemfile` が**無い**。`docker volume ls --filter name=simple-shelf-scan_db-data --quiet` が 0 行 |
    | 2 以降 | `my-app/Gemfile` が**ある**。上のボリュームが 1 行 |
 
 2. `docker info` が成功する。

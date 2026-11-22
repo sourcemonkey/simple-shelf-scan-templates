@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # 完成した my-app/ を独立したリポジトリとしてコピーし、git を初期化する。
-#   bin/init-project.sh <コピー先>     例: bin/init-project.sh ~/works/PrivateProjects/shelf-scan
+#   bin/init-project.sh <コピー先>     例: bin/init-project.sh ~/works/PrivateProjects/simple-shelf-scan-app
 #
 # phases/ と、CLAUDE.md の scaffold-only マーカー内は持ち込まない。
 # compose の name: はコピー先のディレクトリ名に変える（トライアルの DB ボリュームと分けるため）。
@@ -20,6 +20,12 @@ fi
 if [ -e "${DEST}" ] && [ -n "$(ls -A "${DEST}" 2>/dev/null)" ]; then
   echo "コピー先が空ではありません: ${DEST}" >&2; exit 1
 fi
+# compose の name: がトライアルと同じだと DB ボリュームを共有してしまう
+TRIAL_NAME="$(awk '/^name:/ { print $2; exit }' "${APP_DIR}/compose.yaml")"
+case "$(basename "${DEST}")" in
+  "${TRIAL_NAME}"|"${TRIAL_NAME}-production")
+    echo "コピー先のディレクトリ名がトライアルの compose 名（${TRIAL_NAME}）と同じです。別の名前にしてください。" >&2; exit 1 ;;
+esac
 
 mkdir -p "${DEST}"
 DEST="$(cd "${DEST}" && pwd)"
@@ -38,7 +44,7 @@ rsync -a \
 awk '/<!-- scaffold-only:start -->/ { skip = 1; next } /<!-- scaffold-only:end -->/ { skip = 0; next } !skip' \
   "${DEST}/CLAUDE.md" > "${DEST}/CLAUDE.md.tmp" && mv "${DEST}/CLAUDE.md.tmp" "${DEST}/CLAUDE.md"
 
-sed -i '' "s/^name: shelf-scan-production$/name: ${NAME}-production/; s/^name: shelf-scan$/name: ${NAME}/" \
+sed -i '' "s/^name: simple-shelf-scan-production$/name: ${NAME}-production/; s/^name: simple-shelf-scan$/name: ${NAME}/" \
   "${DEST}/compose.yaml" "${DEST}/compose.production.yaml"
 
 touch "${DEST}/log/.keep" "${DEST}/tmp/.keep" "${DEST}/storage/.keep" 2>/dev/null || true

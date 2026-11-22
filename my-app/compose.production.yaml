@@ -1,5 +1,5 @@
 # 本番構成（同じ Mac 上で常用する）。起動方法は docs/setup.md「本番構成」。
-name: shelf-scan-production
+name: simple-shelf-scan-production
 services:
   web:
     build: .

@@ -90,7 +90,7 @@ bin/run-trial.sh 3 4
 ### 完成したアプリを独立させる
 
 ```sh
-bin/init-project.sh ~/works/PrivateProjects/shelf-scan
+bin/init-project.sh ~/works/PrivateProjects/simple-shelf-scan-app
 ```
 
 ## 題材を差し替えるとき
