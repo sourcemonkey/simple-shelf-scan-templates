@@ -13,6 +13,7 @@
   （`lib/tasks/users.rake`）。同じメールアドレスがあればパスワードを更新する。パスワードは 8 文字以上
   （`User` にバリデーションを足す）。成功・失敗を 1 行で出力し、失敗時は終了コード 1。
 - ログイン後は `/`（本棚）へ。
+- `config/routes.rb` の `resource :session` は `only: %i[new create destroy]` に絞る。
 
 ## モデル
 

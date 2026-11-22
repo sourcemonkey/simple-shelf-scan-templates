@@ -42,6 +42,7 @@
 - 応答のサンプルを `test/fixtures/files/ndl/`（見つかる・該当なし。該当なしは `item` の無い RSS）と
   `test/fixtures/files/google/`（見つかる・`totalItems: 0`）に置く。ネットワークに接続できる場合に限り、
   実在の ISBN 1 件で各 API を `curl` で 1 回呼び、実際の応答の構造をサンプルに反映する。
+  エラー（Google Books のキー無しでの 429 など）が返った取得元は、この表の項目どおりに手で書く。
 - 観点: NDL で見つかる / NDL に無く Google で見つかる / どちらにも無い / NDL がタイムアウトして Google で
   見つかる / 表紙の取得失敗でも蔵書は作られる / 許可外ホスト・http の表紙は取得しない /
   `/lookup` の 4 つの表示 / `scanned_books#create` の登録・422 / 未ログインはログイン画面へ。

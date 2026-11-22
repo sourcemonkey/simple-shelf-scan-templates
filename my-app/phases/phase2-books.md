@@ -29,6 +29,7 @@
 - [ ] books のカラム・制約・インデックスが `docs/spec.md` と一致（`db/schema.rb` で確かめる）
 - [ ] `bin/ci` が終了コード 0
 - [ ] `bin/rails routes` に `docs/spec.md` の `/` と `/books` のルートがあり、余計なルートが無い
+  （`/up` と `rails/`・`active_storage`・`turbo` で始まるフレームワークのルートは対象外）
 
 ## やらないこと
 
