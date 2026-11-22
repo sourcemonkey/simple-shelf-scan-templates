@@ -63,7 +63,10 @@ curl -fsSL -o vendor/javascript/zxing-browser.min.js https://cdn.jsdelivr.net/np
 
 ### 画面（`scans/show.html.erb` + `app/javascript/controllers/scanner_controller.js`）
 
-- 「カメラを起動」「停止」ボタン、`<video>`、状態表示、`<turbo-frame id="lookup_result">`。
+- スマホで結果カードまでスクロール無しで見えるよう、上から次の順に詰めて置く（見出しは `visually-hidden`）。
+  - 1 行のボタン: 「カメラを起動」「停止」
+  - `<video>`（`height: 300px; object-fit: cover`。横長に切り抜いて表示する）
+  - 状態表示、`<turbo-frame id="lookup_result">`
 - 「カメラを起動」のクリックで開始する（iOS はユーザー操作が無いとカメラと音を使えない）。
   `new ZXingBrowser.BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 100 })` の
   `decodeFromConstraints({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } }, videoElement, callback)`
@@ -84,10 +87,18 @@ curl -fsSL -o vendor/javascript/zxing-browser.min.js https://cdn.jsdelivr.net/np
 | 直前 3 秒以内に処理したのと同じ値 | 無視する（二重読み取り防止） |
 
 ISBN として処理するときは `navigator.vibrate?.(100)` と短いビープ音（Web Audio。`AudioContext` は
-「カメラを起動」のクリックで作る）で知らせ、`lookup_result` の `src` を `/lookup?isbn=<値>` にする
-（結果カードは `lookups/_result.html.erb` をそのまま使う）。
+「カメラを起動」のクリックで作る）で知らせ、`lookup_result` の `src` を `/lookup?isbn=<値>&scan=1` にする
+（結果カードは `lookups/_result.html.erb` を使う）。枠は Stimulus の target にせず、毎回 id で引く
+（登録時の `turbo_stream.replace` で要素ごと差し替わり、target 属性が消えるため）。
+
+`scan` があるとき、`lookups/show` は `_result` に `cancelable: true` を渡す。`_result` はそのとき
+「登録」/「追加する」の右に「キャンセルする」（`button type="button"`、`data-action="scanner#cancel"`）を横に並べ、
+「見つかりませんでした」「ISBN として正しくありません」の表示にも付ける。`scanner#cancel` は枠の `src` と中身を消し、
+直前の値を忘れる（同じ本をすぐ読み直せる）。カメラは止めない。
 
 ### テスト
 
 - `scans#show`: ログイン時に 200 で、`data-controller="scanner"` と `lookup_result` の枠がある / 未ログインはログイン画面へ。
+- `/lookup`: `scan=1` 付きなら「追加する」と「キャンセルする」が並び、不正な ISBN にも「キャンセルする」が付く /
+  `scan` 無しでは付かない。
 - カメラの動作は自動テストしない（スマホで手動で確かめる）。

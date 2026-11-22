@@ -78,6 +78,7 @@ flash を表示する。文言は日本語。
 登録できたら `turbo_stream.replace "lookup_result"` で「登録しました: <書名>」（詳細へのリンク付き）を返す。
 書誌が見つからない・不正な ISBN なら同じ枠に理由を出し、ステータスは 422。
 差し替える中身も `<turbo-frame id="lookup_result">` で囲む（`/scan` が続けて `src` を設定するため）。
+`/scan` から開いたときだけ「キャンセルする」を並べる（Phase 4。`docs/features.md`「読み取った値の扱い」）。
 
 ## seeds（`db/seeds.rb`）
 
