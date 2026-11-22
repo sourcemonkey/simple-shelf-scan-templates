@@ -5,5 +5,7 @@ CREATE DATABASE IF NOT EXISTS shelf_scan_test
     COLLATE utf8mb4_0900_ai_ci;
 
 -- MYSQL_USER で作られる app ユーザーは開発用 DB の権限しか持たないため付与する。
-GRANT ALL PRIVILEGES ON `shelf_scan_test`.* TO 'app'@'%';
+-- 並列テストは shelf_scan_test-0, -1, ... を作るので、接頭辞に一致する DB すべてを対象にする
+-- （GRANT のパターンでは `_` がワイルドカードのため `\_` とする）。
+GRANT ALL PRIVILEGES ON `shelf\_scan\_test%`.* TO 'app'@'%';
 FLUSH PRIVILEGES;
