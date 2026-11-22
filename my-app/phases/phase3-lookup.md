@@ -17,9 +17,10 @@
 5. テスト（`docs/features.md`「テスト」の観点すべて）。
 6. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
 7. 実サーバーで 1 回だけ確かめる（ネットワークに接続できる場合のみ）: `bin/rails server` を `run_in_background` で起動し、
+   URL は `https://localhost:3000` から始め、引用符で囲む（`?` を含むため）。
    `curl -c` で `/session/new` を取得して Cookie を保存し、HTML から `authenticity_token` を読む。
    `curl -b -c` で `/session` に `authenticity_token`・`email_address`・`password`（seeds のユーザー）を POST し、
-   その Cookie で `/lookup?isbn=<実在の ISBN>` の HTML に書名が入ることを見る。
+   その Cookie で `'https://localhost:3000/lookup?isbn=<実在の ISBN>'` の HTML に書名が入ることを見る。
    接続できなければ報告に書いて飛ばす。終わったら `pkill -f "rails server|puma"`。
 
 ## 完了基準

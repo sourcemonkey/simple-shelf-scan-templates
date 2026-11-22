@@ -20,8 +20,8 @@
 6. テスト:
    - `Isbn`: ISBN-13（978 / 979）/ チェックディジット誤り / ISBN-10 → 13（末尾 `X` を含む）/ ハイフン・空白 / 桁数違い / 空。
    - `Book`: 必須・ISBN の正規化とエラー・`metadata_source` の値・`search`・表紙の形式とサイズ。
-   - `BooksController`: 各アクション（表紙のアップロードを含む。`fixture_file_upload` 用の小さな画像を
-     `test/fixtures/files/` に置く）/ 不正な入力で 422 / 未ログインはログイン画面へ。
+   - `BooksController`: 各アクション（表紙のアップロードを含む。`fixture_file_upload` 用の画像は
+     `cp public/icon.png test/fixtures/files/cover.png` で用意する）/ 不正な入力で 422 / 未ログインはログイン画面へ。
 7. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
 
 ## 完了基準
