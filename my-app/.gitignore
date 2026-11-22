@@ -9,9 +9,11 @@
 /storage/*
 !/storage/.keep
 /public/assets
-/config/*.key
 /certs/*
 !/certs/.keep
+
+# Ignore key files for decrypting credentials and more.
+/config/*.key
 
 # Claude Code の個人ローカル設定
 /.claude/settings.local.json
