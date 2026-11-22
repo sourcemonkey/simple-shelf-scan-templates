@@ -26,7 +26,8 @@
 | カラム | 型 | 制約 | 備考 |
 |---|---|---|---|
 | isbn13 | string(13) | NULL 可・インデックス（一意にしない） | 同じ本を複数冊持てる |
-| title | string | 必須 | |
+| title | string | 必須 | 巻数を含めない |
+| volume | string | | 巻数（NDL の `dcndl:volume`。例: `19`） |
 | authors | string | | 複数は `、` で連結 |
 | publisher | string | | |
 | published_on | string(10) | | `YYYY` / `YYYY-MM` / `YYYY-MM-DD` |
@@ -37,7 +38,9 @@
   表示は元画像をそのまま CSS で縮める（variant を使わない）。
 - `isbn13` は保存前に `Isbn.normalize` で正規化する。空なら NULL、正規化できなければ
   「は正しい ISBN ではありません」のエラー。
-- `scope :search, ->(q)`: `title` / `authors` / `publisher` の部分一致（OR）。`sanitize_sql_like` を通す。
+- `display_title`: 画面に出す書名。`volume` があれば `title` + 半角スペース + `volume`（例: `ファイブスター物語 19`）。
+  レーベル（シリーズ名）は付けない。一覧・詳細の見出し・結果カード・「登録しました」はこれを使う。
+- `scope :search, ->(q)`: `CONCAT_WS(' ', title, volume)` / `authors` / `publisher` の部分一致（OR）。`sanitize_sql_like` を通す。
 
 ### `Isbn`（`app/models/isbn.rb`。モジュール）
 
