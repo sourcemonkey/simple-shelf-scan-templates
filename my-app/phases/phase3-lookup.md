@@ -11,9 +11,12 @@
 1. `Gemfile` に `rexml` を足して `bundle install`。
 2. `app/services/` に `NdlSearchClient`、`GoogleBooksClient`、`BibliographicLookup`、`CoverDownloader`、
    `ScannedBookRegistration`。
-3. テスト用の応答サンプル（`docs/features.md`「テスト」）。
+3. テスト用の応答サンプル（`docs/features.md`「テスト」）。ネットワークに接続できる場合に限り、
+   実在の ISBN 1 件で NDL を `curl` で 1 回呼び、実際の応答の構造をサンプルに反映する
+   （1 件ずつ順に呼び、並列にしない。429・タイムアウトなら再試行せず手で書く）。
+   Google Books は API キーをコマンドに出さないため呼ばず、`docs/features.md` の表の項目どおりに手で書く。
 4. `LookupsController#show`、`ScannedBooksController#create`、`lookups/_result.html.erb`、ルート。
-   ナビバーに「ISBN で探す」を足し、`books/new` にも `/lookup` へのリンクを置く。
+   ナビバーに「ISBN で探す」を足し、`books/new` に `/lookup` へのリンクを置く（`docs/spec.md`「蔵書の画面」）。
 5. テスト（`docs/features.md`「テスト」の観点すべて）。
 6. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
 7. 実サーバーで 1 回だけ確かめる（ネットワークに接続できる場合のみ）: `bin/rails server` を `run_in_background` で起動し、
@@ -34,4 +37,4 @@
 
 ## やらないこと
 
-スキャン画面（Phase 4）。
+スキャン画面と、結果カードの `cancelable`・「キャンセルする」（Phase 4）。

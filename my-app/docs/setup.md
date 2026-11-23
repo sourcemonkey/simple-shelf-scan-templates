@@ -22,23 +22,6 @@
 | 開発 DB / テスト DB | `shelf_scan_development` / `shelf_scan_test`（テスト DB は `docker/mysql/initdb/` が初回起動時に作る） |
 | ユーザー / パスワード | `app` / `app_password` |
 
-## Rails の生成
-
-プロジェクトルートで実行する（テンプレートのファイルと同じ場所に展開する）。
-
-```sh
-gem install rails -v 8.1.4.1 --no-document
-rails _8.1.4.1_ new . --name=shelf_scan --database=mysql --skip --skip-git --skip-kamal --skip-thruster --skip-solid --skip-action-mailbox --skip-action-text --skip-action-cable --skip-jbuilder --skip-system-test --skip-ci
-```
-
-| オプション | 無いとどうなるか |
-|---|---|
-| `--skip` | 既存のテンプレートファイルとの衝突で上書き確認が出て止まる |
-| `--skip-git` | 入れ子の git リポジトリになる（`.gitignore` はテンプレート同梱のものを使う） |
-| `--skip-solid` | production に cache / queue / cable 用の DB が別途要求される |
-| `--skip-thruster` | Dockerfile が Thruster 経由で起動し、Puma の HTTPS と食い違う |
-| `--skip-ci` | `.github/` が作られる（`bin/ci` は残る） |
-
 ## 追加する gem
 
 | gem | グループ | 目的 |

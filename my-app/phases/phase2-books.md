@@ -10,11 +10,8 @@
 
 1. `bin/rails active_storage:install` → `Book` モデルとマイグレーション（`docs/spec.md` の books の表どおり）→ `bin/rails db:migrate`。
 2. `Isbn` モジュールと `Book` のバリデーション・正規化・`search` スコープ・表紙の検査。
-3. `BooksController`（7 アクション。Phase 1 の仮の `index` を置き換える）とビュー。
-   - 一覧: 表紙のサムネイル（無ければ灰色の枠）・書名・著者。検索フォーム（`q`）。
-   - フォーム: ISBN・書名・巻数・著者・出版社・出版日・表紙（`file_field`、`accept="image/*"`）。
-     `new` は `params[:isbn]` を ISBN の初期値にする。
-   - 詳細: 全項目と表紙、編集・削除。
+3. `BooksController`（7 アクション。Phase 1 の仮の `index` を置き換える）とビュー（`docs/spec.md`「蔵書の画面」）。
+   `new` の `/lookup` へのリンクは Phase 3 で足す。
 4. ナビバーに「手入力で登録」を足す（「スキャン」「ISBN で探す」は Phase 3・4 で足す）。
 5. seeds に蔵書 3 冊、`test/fixtures/books.yml` に 2 冊。
 6. テスト:

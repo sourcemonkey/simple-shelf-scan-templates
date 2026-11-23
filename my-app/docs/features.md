@@ -45,10 +45,7 @@
 
 - **外部へは接続しない。** WebMock で各 URL をスタブする。
 - 応答のサンプルを `test/fixtures/files/ndl/`（見つかる・該当なし。該当なしは `item` の無い RSS）と
-  `test/fixtures/files/google/`（見つかる・`totalItems: 0`）に置く。ネットワークに接続できる場合に限り、
-  実在の ISBN 1 件で NDL を `curl` で 1 回呼び、実際の応答の構造をサンプルに反映する
-  （1 件ずつ順に呼び、並列にしない。429・タイムアウトなら再試行せず手で書く）。
-  Google Books は API キーをコマンドに出さないため呼ばず、この表の項目どおりに手で書く。
+  `test/fixtures/files/google/`（見つかる・`totalItems: 0`）に置く。
 - 観点: NDL で見つかる（巻数と著者名の正規化を含む。巻数のある応答サンプルも用意する）/ NDL で見つかり表紙は Google から /
   NDL で見つかり Google が失敗しても表紙なしで返る / NDL に無く Google で見つかる / どちらにも無い /
   NDL がタイムアウトして Google で見つかる / NDL が 429 → 再試行で見つかる / 表紙の取得失敗でも蔵書は作られる /
@@ -99,7 +96,7 @@ ISBN として処理するときは `navigator.vibrate?.(100)` と短いビー�
 （結果カードは `lookups/_result.html.erb` を使う）。枠は Stimulus の target にせず、毎回 id で引く
 （登録時の `turbo_stream.replace` で要素ごと差し替わり、target 属性が消えるため）。
 
-（Phase 4 で作る）`scan` があるとき、`lookups/show` は `_result` に `cancelable: true` を渡す。`_result` はそのとき
+`scan` があるとき、`lookups/show` は `_result` に `cancelable: true` を渡す。`_result` はそのとき
 「登録」/「追加する」の右に「キャンセルする」（`button type="button"`、`data-action="scanner#cancel"`）を横に並べ、
 「見つかりませんでした」「ISBN として正しくありません」の表示にも付ける。`scanner#cancel` は枠の `src` と中身を消し、
 直前の値を忘れる（同じ本をすぐ読み直せる）。カメラは止めない。

@@ -65,11 +65,18 @@ flash を表示する。文言は日本語。
 - `/` 以外の `books` のルートは `resources :books, except: :index` とし、`root "books#index"`。
 - 削除は `button_to`（`data: { turbo_confirm: "削除しますか？" }`）。
 
+### 蔵書の画面（`books`）
+
+- 一覧: 表紙のサムネイル（無ければ灰色の枠）・書名・著者。検索フォーム（`q`）。
+- フォーム: ISBN・書名・巻数・著者・出版社・出版日・表紙（`file_field`、`accept="image/*"`）。
+  `new` には `/lookup`（ISBN で探す）へのリンクを置く。
+- 詳細: 全項目と表紙、編集・削除。
+
 ### 結果カード（`lookups/_result.html.erb`）
 
 `<turbo-frame id="lookup_result">` で囲み、`/lookup` と `/scan` の両方で使う。
 locals は `isbn13:`（不正なら `nil`）・`result:`（書誌。無ければ `nil`）・`owned_count:`（既定 0）・
-`cancelable:`（既定 `false`。Phase 4 で足す）。
+`cancelable:`（既定 `false`）。
 
 | 状況 | 表示 |
 |---|---|
@@ -83,7 +90,7 @@ locals は `isbn13:`（不正なら `nil`）・`result:`（書誌。無ければ
 登録できたら `turbo_stream.replace "lookup_result"` で「登録しました: <書名>」（詳細へのリンク付き）を返す。
 書誌が見つからない・不正な ISBN なら同じ枠に理由を出し、ステータスは 422。
 差し替える中身も `<turbo-frame id="lookup_result">` で囲む（`/scan` が続けて `src` を設定するため）。
-`/scan` から開いたときだけ「キャンセルする」を並べる（Phase 4。`docs/features.md`「読み取った値の扱い」）。
+`/scan` から開いたときだけ「キャンセルする」を並べる（`docs/features.md`「読み取った値の扱い」）。
 
 ## seeds（`db/seeds.rb`）
 

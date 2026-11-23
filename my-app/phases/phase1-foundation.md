@@ -18,8 +18,19 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 1. `bin/doctor.sh` を実行する。終了コードが 0 でなければ先へ進まず、`[NG]` と対処をユーザーに示す。
 2. `docker compose up -d --wait db` → `docker compose exec -T db mysql -uapp -papp_password shelf_scan_test -e "SELECT 1"`。
    2 つ目が失敗したら古いボリュームが残っている。`docker compose down -v` をユーザーに依頼して止まる。
-3. `docs/setup.md`「Rails の生成」の 2 コマンドを実行する。
-4. 「追加する gem」のうち `rails-i18n`・`dotenv-rails`・`webmock` を `Gemfile` に足して `bundle install`
+3. Rails を生成する（プロジェクトルートで実行し、テンプレートのファイルと同じ場所に展開する）:
+   ```sh
+   gem install rails -v 8.1.4.1 --no-document
+   rails _8.1.4.1_ new . --name=shelf_scan --database=mysql --skip --skip-git --skip-kamal --skip-thruster --skip-solid --skip-action-mailbox --skip-action-text --skip-action-cable --skip-jbuilder --skip-system-test --skip-ci
+   ```
+   | オプション | 無いとどうなるか |
+   |---|---|
+   | `--skip` | 既存のテンプレートファイルとの衝突で上書き確認が出て止まる |
+   | `--skip-git` | 入れ子の git リポジトリになる（`.gitignore` はテンプレート同梱のものを使う） |
+   | `--skip-solid` | production に cache / queue / cable 用の DB が別途要求される |
+   | `--skip-thruster` | Dockerfile が Thruster 経由で起動し、Puma の HTTPS と食い違う |
+   | `--skip-ci` | `.github/` が作られる（`bin/ci` は残る） |
+4. `docs/setup.md`「追加する gem」のうち `rails-i18n`・`dotenv-rails`・`webmock` を `Gemfile` に足して `bundle install`
    （`bcrypt` は手順 7 のジェネレータが有効にする。`rexml` は Phase 3）。
 5. 「設定」の表・`.env.example` / `.env`・「HTTPS」をすべて反映する。
 6. `bin/setup-certs.sh` を実行する。
