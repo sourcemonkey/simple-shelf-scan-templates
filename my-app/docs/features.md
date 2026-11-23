@@ -9,20 +9,23 @@
 
 1. 国立国会図書館サーチ → Google Books の順に問い合わせ、**書名が取れた最初の結果**を採る
 2. どちらも結果なし・失敗なら `nil`
+3. 表紙（`cover_url`）は Google Books の `imageLinks.thumbnail` だけを使う。NDL で書名が取れたときも Google Books に
+   問い合わせて表紙だけを採る（Google が失敗・該当なしなら表紙なしで NDL の結果を返す）。
+   NDL の表紙 URL（`/thumbnail/<isbn13>.jpg`）は CloudFront が 403 を返すため使わない。
 
 | 取得元 | クラス | リクエスト | 取り出す値 |
 |---|---|---|---|
-| 国立国会図書館サーチ | `NdlSearchClient` | `GET https://ndlsearch.ndl.go.jp/api/opensearch?isbn=<isbn13>`（RSS / XML） | 最初の `item` の `dc:title` / `dcndl:volume`（巻数）/ `dc:creator`（正規化して重複を除き、`、` で連結）/ `dc:publisher` / `dcterms:issued`。表紙は `https://ndlsearch.ndl.go.jp/thumbnail/<isbn13>.jpg` |
+| 国立国会図書館サーチ | `NdlSearchClient` | `GET https://ndlsearch.ndl.go.jp/api/opensearch?isbn=<isbn13>`（RSS / XML） | 最初の `item` の `dc:title` / `dcndl:volume`（巻数）/ `dc:creator`（正規化して重複を除き、`、` で連結）/ `dc:publisher` / `dcterms:issued` |
 | Google Books | `GoogleBooksClient` | `GET https://www.googleapis.com/books/v1/volumes?q=isbn:<isbn13>`（`GOOGLE_BOOKS_API_KEY` があれば `&key=`） | `items[0].volumeInfo` の `title`（`subtitle` があれば全角空白で連結）/ `authors` / `publisher` / `publishedDate` / `imageLinks.thumbnail`（`http:` は `https:` にする）。巻数は取らない（`nil`） |
 
 - クラスはすべて `app/services/`。HTTP は Ruby 標準の `Net::HTTP`（HTTP 用の gem を足さない）。
-  接続・読み取りのタイムアウトは各 3 秒。タイムアウト・5xx・解析失敗は「その取得元では見つからない」として
-  次へ進み、`Rails.logger.warn` を出す。
+  リクエストヘッダーに `User-Agent: ShelfScan` を付ける。接続・読み取りのタイムアウトは各 3 秒。
+  429 は 1 秒待って 1 回だけ再試行する（待ちはテストで差し替えられるようにする）。
+  タイムアウト・429（再試行後も）・5xx・解析失敗は「その取得元では見つからない」として次へ進み、`Rails.logger.warn` を出す。
 - 出版日は `YYYY` / `YYYY-MM` / `YYYY-MM-DD` に正規化できたものだけ入れる（できなければ `nil`）。
   NDL は `2003.6` のように `.` 区切り・月が 1 桁で返るため、`-` 区切り・2 桁に直す（`2003-06`）。
 - NDL の `dc:creator` は目録形式（`永野, 護, 1960-`）で、同じ人が `夏目, 漱石` と `夏目 漱石` のように重複して返る。
   `NdlSearchClient.normalize_creator` で `,` で分け、年だけの部分（`/\A[\d?-]+\z/`）を捨てて半角スペースでつなぐ（`永野 護`）。
-- NDL の表紙 URL は存在を確かめずに返す（無ければ登録時のダウンロードが 404 で失敗するだけ）。
 
 ### 登録（`app/services/scanned_book_registration.rb`）
 
@@ -31,7 +34,7 @@
 （失敗しても蔵書は残す）。戻り値で「登録した `Book`」「不正な ISBN」「見つからない」を区別できるようにする。
 
 `CoverDownloader.call(url)` → `{ io:, filename:, content_type: }` か `nil`:
-`https` のみ、ホストは `ndlsearch.ndl.go.jp` / `books.google.com` / `books.googleusercontent.com` のみ、
+`https` のみ、ホストは `books.google.com` / `books.googleusercontent.com` のみ、
 リダイレクトは 3 回まで（行き先も同じ検査）、2MB まで、`Content-Type` が `image/jpeg` / `image/png` / `image/webp`。
 
 ### 所持数
@@ -43,10 +46,13 @@
 - **外部へは接続しない。** WebMock で各 URL をスタブする。
 - 応答のサンプルを `test/fixtures/files/ndl/`（見つかる・該当なし。該当なしは `item` の無い RSS）と
   `test/fixtures/files/google/`（見つかる・`totalItems: 0`）に置く。ネットワークに接続できる場合に限り、
-  実在の ISBN 1 件で各 API を `curl` で 1 回呼び、実際の応答の構造をサンプルに反映する。
-  エラー（Google Books のキー無しでの 429 など）が返った取得元は、この表の項目どおりに手で書く。
-- 観点: NDL で見つかる（巻数と著者名の正規化を含む。巻数のある応答サンプルも用意する）/ NDL に無く Google で見つかる / どちらにも無い / NDL がタイムアウトして Google で
-  見つかる / 表紙の取得失敗でも蔵書は作られる / 許可外ホスト・http の表紙は取得しない /
+  実在の ISBN 1 件で NDL を `curl` で 1 回呼び、実際の応答の構造をサンプルに反映する
+  （1 件ずつ順に呼び、並列にしない。429・タイムアウトなら再試行せず手で書く）。
+  Google Books は API キーをコマンドに出さないため呼ばず、この表の項目どおりに手で書く。
+- 観点: NDL で見つかる（巻数と著者名の正規化を含む。巻数のある応答サンプルも用意する）/ NDL で見つかり表紙は Google から /
+  NDL で見つかり Google が失敗しても表紙なしで返る / NDL に無く Google で見つかる / どちらにも無い /
+  NDL がタイムアウトして Google で見つかる / NDL が 429 → 再試行で見つかる / 表紙の取得失敗でも蔵書は作られる /
+  許可外ホスト・http の表紙は取得しない /
   `/lookup` の 4 つの表示 / `scanned_books#create` の登録・422 / 未ログインはログイン画面へ。
 
 ## バーコードスキャン（画面 `/scan`）

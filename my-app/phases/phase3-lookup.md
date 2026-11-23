@@ -20,7 +20,10 @@
    URL は `https://localhost:3000` から始め、引用符で囲む（`?` を含むため）。
    `curl -c` で `/session/new` を取得して Cookie を保存し、HTML から `authenticity_token` を読む。
    `curl -b -c` で `/session` に `authenticity_token`・`email_address`・`password`（seeds のユーザー）を POST し、
-   その Cookie で `'https://localhost:3000/lookup?isbn=<実在の ISBN>'` の HTML に書名が入ることを見る。
+   その Cookie で `'https://localhost:3000/lookup?isbn=<実在の ISBN>'` の HTML に結果カード（書名、または「見つかりませんでした」）が
+   出ることを見る。書名が入らなければ `log/development.log` の `NdlSearchClient` / `GoogleBooksClient` の行を報告に写す
+   （取得元の 429・タイムアウトなら不合格にしない。解析失敗なら直す）。NDL を `curl` で直接呼んで比べない
+   （CloudFront のキャッシュでアプリと結果が食い違う）。
    接続できなければ報告に書いて飛ばす。終わったら `pkill -f "rails server|puma"`。
 
 ## 完了基準
