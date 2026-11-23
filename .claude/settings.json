@@ -59,8 +59,7 @@
       "Bash(bin/rails db:migrate:reset*)",
       "Bash(bin/rails db:schema:load*)",
       "Bash(docker compose down -v*)",
-      "Bash(docker compose -f compose.production.yaml down -v*)",
-      "Edit(**/.env.local)"
+      "Bash(docker compose -f compose.production.yaml down -v*)"
     ]
   }
 }
