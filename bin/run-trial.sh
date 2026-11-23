@@ -57,6 +57,24 @@ echo "モデル: ${MODEL} / 対象: Phase ${FROM}〜${TO} / ログ: ${LOG_DIR}"
 # 子セッションのトランスクリプトの置き場（Claude Code はプロジェクトのパスの / と . を - にした名前で保存する）
 TRANSCRIPT_DIR="${HOME}/.claude/projects/$(echo "${ROOT}" | sed 's/[\/.]/-/g')"
 
+# エラーで返ったツール呼び出し（権限拒否を含む）をトランスクリプトから抜き出す。報告の数え漏れと突き合わせる一次情報。
+report_tool_errors() {
+  local transcript="$1"
+  if ! command -v jq >/dev/null 2>&1 || [ ! -f "${transcript}" ]; then
+    echo "[tool-errors] 抽出できません（jq かトランスクリプトがありません）"
+    return
+  fi
+  jq -rs '
+    ([.[] | select(.type == "assistant") | .message.content[]? | select(.type == "tool_use")
+      | {key: .id, value: "\(.name): \(.input.command // .input.file_path // (.input | tostring))"}] | from_entries) as $calls
+    | [.[] | select(.type == "user") | .message.content[]? | select(type == "object" and .type == "tool_result" and .is_error == true)
+      | {call: ($calls[.tool_use_id] // "?"),
+         error: (.content | if type == "array" then (map(.text? // "") | join(" ")) else . end)}]
+    | "[tool-errors] \(length) 件",
+      (.[] | "- \(.call | split("\n")[0] | .[0:160])\n    → \(.error | gsub("\n"; " ") | .[0:200])")
+  ' "${transcript}"
+}
+
 phase="${FROM}"
 while [ "${phase}" -le "${TO}" ]; do
   log="${LOG_DIR}/phase${phase}-$(date '+%Y%m%d-%H%M%S').log"
@@ -70,10 +88,12 @@ while [ "${phase}" -le "${TO}" ]; do
 
 **この実行での対象は Phase ${phase} のみ。**" 2>&1 | tee -a "${log}"
 
+  report_tool_errors "${TRANSCRIPT_DIR}/${session_id}.jsonl" | tee -a "${log}"
+
   # 終了コードでは判定できない（前提条件で止まっても 0 で終わる）ため、マーカーで判定する。
   if grep -q "^\[phase-result\] phase=${phase} status=ok" "${log}"; then
     rm -rf "${SNAPSHOT_DIR:?}/phase${phase}"
-    rsync -a --exclude '/log/*' --exclude '/tmp/*' "${ROOT}/my-app/" "${SNAPSHOT_DIR}/phase${phase}/"
+    rsync -a --exclude '/log/*' --exclude '/tmp/*' --exclude '/.env.local' "${ROOT}/my-app/" "${SNAPSHOT_DIR}/phase${phase}/"
     echo "===== Phase ${phase} 完了 $(date '+%H:%M:%S')（スナップショット: ${SNAPSHOT_DIR}/phase${phase}） ====="
     phase=$((phase + 1))
     continue
