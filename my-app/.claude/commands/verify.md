@@ -7,7 +7,7 @@ description: 直前の作業が完了基準を満たしているかセルフチ�
 1. `Gemfile` がある場合: `bin/ci` が終了コード 0
 2. `Gemfile` がある場合: `bin/rails db:migrate:status` がすべて `up`
 3. `git status --short -- .` に `.env`・`.env.local`・`.env.production`・`certs/*.pem`・`config/master.key` が出ていない
-4. 直前に実行した手順書（`phases/phase<N>-*.md`）の「完了基準」を Read し、各項目を確かめる。
+4. 直前に実行した手順書の「完了基準」を Read し、各項目を確かめる。
    手順書が無い作業なら `CLAUDE.md` のルールに沿っているかを確かめる。
 
 報告:
