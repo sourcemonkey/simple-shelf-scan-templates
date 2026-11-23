@@ -20,7 +20,7 @@
    - `docs/setup.md` の `users:create` を本番コンテナで実行できる
    - `docker compose -f compose.production.yaml --env-file .env.production down`（ボリュームは残す）
 5. `README.md`（Rails の生成物）を書き換える: 概要 / 前提ツール / セットアップ（`bin/doctor.sh` → DB →
-   `bin/setup-certs.sh` → `bin/setup`）/ 開発サーバーとテストアカウント / スマホへの証明書の入れ方 /
+   `bin/setup-certs.sh` → `bin/setup`。Google Books API キーは `.env.local`）/ 開発サーバーとテストアカウント / スマホへの証明書の入れ方 /
    本番構成の起動とユーザー作成 / バックアップと復元。値は `docs/setup.md` から写し、docs へのリンクで済む所はリンクにする。
 
 ## 完了基準

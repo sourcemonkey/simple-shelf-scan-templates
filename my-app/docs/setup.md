@@ -70,7 +70,16 @@ DB_PASSWORD=app_password
 GOOGLE_BOOKS_API_KEY=
 ```
 
-`GOOGLE_BOOKS_API_KEY` は書誌情報の取得で使う（空ならキー無しで呼ぶ）。
+`GOOGLE_BOOKS_API_KEY` は書誌情報の取得で使う（空ならキー無しで呼ぶ）。値は `.env` ではなく `.env.local`
+（追跡しない。利用者が作る）に書く。dotenv は `.env.local` を先に読むので `.env` の空行より優先され、テストでは読まれない。
+
+### Google Books API キー（任意・推奨）
+
+キー無しの Google Books はほぼ 429 を返し、NDL で見つからない本の書誌と表紙が取れない。
+
+1. Google Cloud コンソールでプロジェクトを作り、「Books API」を有効にする
+2. 「認証情報」→「API キーを作成」。キーの制限で API を Books API に絞る
+3. `.env.local` に `GOOGLE_BOOKS_API_KEY=<キー>` と書く（本番構成では `.env.production` に書く）
 
 ### HTTPS（`config/puma.rb`）
 

@@ -37,7 +37,7 @@ rsync -a \
   --exclude '/.claude/settings.local.json' \
   --exclude '/CLAUDE.local.md' \
   --exclude '/log/*' --exclude '/tmp/*' --exclude '/storage/*' \
-  --exclude '/.env' --exclude '/.env.production' --exclude '/certs/*.pem' \
+  --exclude '/.env' --exclude '/.env.local' --exclude '/.env.production' --exclude '/certs/*.pem' \
   "${APP_DIR}/" "${DEST}/"
 
 # scaffold-only マーカー内を削除

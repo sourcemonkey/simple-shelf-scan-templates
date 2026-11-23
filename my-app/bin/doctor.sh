@@ -71,4 +71,11 @@ else
   warn "証明書がありません（bin/setup-certs.sh で作ります）。"
 fi
 
+# 値は表示しない（有無だけを見る）
+if grep -Eq '^GOOGLE_BOOKS_API_KEY=.+' .env.local 2>/dev/null; then
+  ok "GOOGLE_BOOKS_API_KEY が .env.local にあります"
+else
+  warn "GOOGLE_BOOKS_API_KEY が .env.local にありません（任意。無いと Google Books が 429 になりやすい。docs/setup.md「Google Books API キー」）。"
+fi
+
 exit "${ng}"

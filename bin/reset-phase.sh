@@ -80,7 +80,7 @@ if [ -f "${APP_DIR}/compose.production.yaml" ]; then
 fi
 docker compose -f "${APP_DIR}/compose.yaml" down -v 2>/dev/null || true
 
-git -C "${ROOT}" clean -fdxq -e /my-app/.claude/settings.local.json -e /my-app/CLAUDE.local.md -- my-app
+git -C "${ROOT}" clean -fdxq -e /my-app/.claude/settings.local.json -e /my-app/CLAUDE.local.md -e /my-app/.env.local -- my-app
 git -C "${ROOT}" checkout -- my-app
 
 for dir in "${SNAPSHOT_DIR}"/phase*; do
