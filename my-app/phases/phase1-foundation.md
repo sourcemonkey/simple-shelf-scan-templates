@@ -26,7 +26,7 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 7. `bin/rails generate authentication` を実行し、`docs/spec.md`「認証」のとおりパスワードリセットを削除し、
    パスワードの長さのバリデーションと `lib/tasks/users.rake` を足す。
 8. 仮の本棚: `BooksController#index`（`root "books#index"`）が「本棚（Phase 2 で作る）」とだけ表示する。
-   レイアウトに Bootstrap を入れる:
+   Bootstrap は次で置くだけにする（レイアウトの `stylesheet_link_tag :app` が読むので、link は足さない）:
    `curl -fsSL -o app/assets/stylesheets/bootstrap.min.css https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css`。
    ナビバーはこの時点では「本棚」と「ログアウト」だけ。
 9. `db/seeds.rb` はユーザーだけ作る（蔵書は Phase 2）。
