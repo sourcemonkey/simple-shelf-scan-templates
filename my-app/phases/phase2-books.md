@@ -4,7 +4,7 @@
 
 ## 読む docs
 
-`docs/spec.md`（「モデル」「画面とルーティング」「seeds」）。
+`docs/spec.md`（「モデル」「画面とルーティング」「seeds」「テスト」）。
 
 ## 実行手順
 
@@ -14,11 +14,8 @@
    `new` の `/lookup` へのリンクは Phase 3 で足す。
 4. ナビバーに「手入力で登録」を足す（「スキャン」「ISBN で探す」は Phase 3・4 で足す）。
 5. seeds に蔵書 3 冊、`test/fixtures/books.yml` に 2 冊。
-6. テスト:
-   - `Isbn`: ISBN-13（978 / 979）/ チェックディジット誤り / ISBN-10 → 13（末尾 `X` を含む）/ ハイフン・空白 / 桁数違い / 空。
-   - `Book`: 必須・ISBN の正規化とエラー・`metadata_source` の値・`display_title`・`search`（書名＋巻数でも引ける）・表紙の形式とサイズ。
-   - `BooksController`: 各アクション（表紙のアップロードを含む。`fixture_file_upload` 用の画像は
-     `cp public/icon.png test/fixtures/files/cover.png` で用意する）/ 不正な入力で 422 / 未ログインはログイン画面へ。
+6. テスト: `docs/spec.md`「テスト」の `Isbn`・`Book`・`BooksController`。
+   `fixture_file_upload` 用の画像は `cp public/icon.png test/fixtures/files/cover.png` で用意する。
 7. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
 
 ## 完了基準

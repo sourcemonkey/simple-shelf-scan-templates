@@ -86,6 +86,14 @@ end
 
 証明書があれば `https://0.0.0.0:3000` だけで待ち受ける（HTTP は受けない）。本番コンテナも同じ設定で動く。
 
+## Bootstrap
+
+CSS だけを `app/assets/stylesheets/bootstrap.min.css` に置く（レイアウトの `stylesheet_link_tag :app` が読むので、link は足さない）。
+
+```sh
+curl -fsSL -o app/assets/stylesheets/bootstrap.min.css https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css
+```
+
 ## 証明書（mkcert）
 
 `bin/setup-certs.sh` が `certs/server.pem` と `certs/server-key.pem` を `localhost` / `127.0.0.1` /

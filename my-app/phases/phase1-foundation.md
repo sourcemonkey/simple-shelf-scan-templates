@@ -6,7 +6,7 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 
 ## 読む docs
 
-`docs/setup.md`（全体）、`docs/spec.md`（「認証」「seeds」）。
+`docs/setup.md`（全体）、`docs/spec.md`（「認証」「seeds」「テスト」）。
 
 ## 前提
 
@@ -37,12 +37,9 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 7. `bin/rails generate authentication` を実行し、`docs/spec.md`「認証」のとおりパスワードリセットを削除し、
    パスワードの長さのバリデーションと `lib/tasks/users.rake` を足す。
 8. 仮の本棚: `BooksController#index`（`root "books#index"`）が「本棚（Phase 2 で作る）」とだけ表示する。
-   Bootstrap は次で置くだけにする（レイアウトの `stylesheet_link_tag :app` が読むので、link は足さない）:
-   `curl -fsSL -o app/assets/stylesheets/bootstrap.min.css https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css`。
-   ナビバーはこの時点では「本棚」と「ログアウト」だけ。
+   Bootstrap は `docs/setup.md`「Bootstrap」のとおり置く。ナビバーはこの時点では「本棚」と「ログアウト」だけ。
 9. `db/seeds.rb` はユーザーだけ作る（蔵書は Phase 2）。
-10. テスト: `users:create` タスク（作成・更新・8 文字未満で失敗）、ログイン必須（未ログインで `/` → ログイン画面）、
-    ログイン後に `/` が 200。
+10. テスト: `docs/spec.md`「テスト」の `users:create` タスクと認証。
 11. `bin/rails db:prepare` → `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
 12. 実サーバー: `bin/rails server` を Bash の `run_in_background` で起動し、
     `curl -fsS --retry 15 --retry-connrefused --retry-delay 1 https://localhost:3000/up` が 200、
