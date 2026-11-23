@@ -20,6 +20,11 @@ services:
     volumes:
       - ./certs:/rails/certs:ro
       - storage:/rails/storage
+    healthcheck:
+      test: ["CMD", "curl", "-fsSk", "https://localhost:3000/up"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 
   db:
     image: mysql:8.4.13

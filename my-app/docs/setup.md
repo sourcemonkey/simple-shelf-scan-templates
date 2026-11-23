@@ -128,7 +128,7 @@ LAN の IP / `<ホスト名>.local` 向けに発行する。ホストに mkcert 
 
 ```sh
 cp .env.production.example .env.production   # 値を埋める（SECRET_KEY_BASE は bin/rails secret）
-docker compose -f compose.production.yaml --env-file .env.production up -d --build
+docker compose -f compose.production.yaml --env-file .env.production up -d --build --wait
 curl -fsS https://localhost/up
 ```
 
