@@ -68,6 +68,8 @@ flash を表示する。文言は日本語。
 ### 結果カード（`lookups/_result.html.erb`）
 
 `<turbo-frame id="lookup_result">` で囲み、`/lookup` と `/scan` の両方で使う。
+locals は `isbn13:`（不正なら `nil`）・`result:`（書誌。無ければ `nil`）・`owned_count:`（既定 0）・
+`cancelable:`（既定 `false`。Phase 4 で足す）。
 
 | 状況 | 表示 |
 |---|---|
