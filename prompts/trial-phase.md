@@ -34,6 +34,7 @@
 | `/tmp` への読み書き | `my-app/tmp/` を使う |
 | `{` と引用符を含むヒアドキュメント・`sed -i` | `Write` / `Edit` |
 | `rm` | `git clean -fdxq <path>` |
+| `git -C <dir> ...` | `my-app/` のまま、`git add ../patches/<file>` と相対パスで指定する |
 | `ruby -e` / `bash -c` など、インタプリタへコードを直接渡す形 | ファイルに書いて実行するか、`grep` / `cat` で済ませる |
 | `.claude/` 配下への書き込み | 変更点を `patches/issue-*.md` に書く |
 | deny リスト（`rm -rf`・`db:drop`・`docker compose down -v` など） | 依存しない手順にする。必要ならユーザーへ申し送る |
