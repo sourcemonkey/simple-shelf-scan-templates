@@ -49,7 +49,7 @@ Rails 8.1 のフルスタック（ERB + Hotwire + importmap。Node.js は使わ�
 - **完了報告の前に `bin/ci` を通す**（終了コード 0）。
 - **破壊的コマンドは事前確認**: `rm -rf`、`db:drop`、`db:reset`、`docker compose down -v`、`git reset --hard` など。
 - **秘密情報はコードに書かない**: `.env`（API キーは `.env.local`）に置き、キーだけを `.env.example` に書く。
-  `.env.local` は利用者が手で書くファイルなので、作成・編集しない。
+  `.env.local` は利用者が `.env.local.example` から作るファイルなので、作成・編集しない。
 - **依存の追加は理由を 1 行添える**。docs に無い gem / JS を勝手に足さない。
 - **Ruby**: rubocop-rails-omakase に従う。ロジックはモデルか `app/services/` に置き、コントローラーを太らせない。
   外部 HTTP はクラスに閉じ込め、テストでは WebMock でスタブする（実際に接続しない）。

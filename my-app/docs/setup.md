@@ -71,7 +71,7 @@ GOOGLE_BOOKS_API_KEY=
 ```
 
 `GOOGLE_BOOKS_API_KEY` は書誌情報の取得で使う（空ならキー無しで呼ぶ）。値は `.env` ではなく `.env.local`
-（追跡しない。利用者が作る）に書く。dotenv は `.env.local` を先に読むので `.env` の空行より優先され、テストでは読まれない。
+（追跡しない。利用者が `.env.local.example` から作り、キー本体はキーチェーンに置く）に書く。dotenv は `.env.local` を先に読むので `.env` の空行より優先され、テストでは読まれない。
 
 ### Google Books API キー（任意・推奨）
 
@@ -79,8 +79,15 @@ GOOGLE_BOOKS_API_KEY=
 
 1. Google Cloud コンソールでプロジェクトを作り、「Books API」を有効にする
 2. 「認証情報」→「API キーを作成」。キーの制限で API を Books API に絞る
-3. プロジェクトルートに `.env.local` を手で作り、`GOOGLE_BOOKS_API_KEY=<キー>` と書く（本番構成では `.env.production` に書く）。
-   `.env.local` は git で追跡しない
+3. キーを macOS のログインキーチェーンに登録する（`-w` を最後に置くと入力を求められ、シェル履歴に残らない）:
+   ```bash
+   security add-generic-password -a "$USER" -s shelf-scan-google-books -w
+   ```
+4. `cp .env.local.example .env.local` する。中身は次の 1 行で、dotenv が起動時にコマンドを実行してキーチェーンから読む
+   （キーはファイルに書かない。`.env.local` は git で追跡しない。本番構成では `.env.production` に値を書く）:
+   ```
+   GOOGLE_BOOKS_API_KEY=$(security find-generic-password -s shelf-scan-google-books -w)
+   ```
 
 ### HTTPS（`config/puma.rb`）
 
