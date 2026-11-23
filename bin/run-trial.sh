@@ -57,7 +57,7 @@ echo "モデル: ${MODEL} / 対象: Phase ${FROM}〜${TO} / ログ: ${LOG_DIR}"
 # 子セッションのトランスクリプトの置き場（Claude Code はプロジェクトのパスの / と . を - にした名前で保存する）
 TRANSCRIPT_DIR="${HOME}/.claude/projects/$(echo "${ROOT}" | sed 's/[\/.]/-/g')"
 
-# エラーで返ったツール呼び出し（権限拒否を含む）をトランスクリプトから抜き出す。報告の数え漏れと突き合わせる一次情報。
+# エラーで返ったツール呼び出し（権限拒否を含む）をトランスクリプトから抜き出す。報告には書かせず、これを一次情報にする。
 report_tool_errors() {
   local transcript="$1"
   if ! command -v jq >/dev/null 2>&1 || [ ! -f "${transcript}" ]; then
