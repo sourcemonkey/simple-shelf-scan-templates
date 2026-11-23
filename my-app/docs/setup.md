@@ -79,7 +79,8 @@ GOOGLE_BOOKS_API_KEY=
 
 1. Google Cloud コンソールでプロジェクトを作り、「Books API」を有効にする
 2. 「認証情報」→「API キーを作成」。キーの制限で API を Books API に絞る
-3. `.env.local` に `GOOGLE_BOOKS_API_KEY=<キー>` と書く（本番構成では `.env.production` に書く）
+3. プロジェクトルートに `.env.local` を手で作り、`GOOGLE_BOOKS_API_KEY=<キー>` と書く（本番構成では `.env.production` に書く）。
+   `.claude/settings.json` の deny で Claude Code は `.env.local` を読み書きできないため、利用者が自分で書く
 
 ### HTTPS（`config/puma.rb`）
 

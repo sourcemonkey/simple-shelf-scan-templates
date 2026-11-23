@@ -50,7 +50,7 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
 | mkcert | `brew install mkcert && mkcert -install`（`-install` はご自身で） |
 | mysql-client | mysql2 gem のビルド用。`brew install mysql-client` し、`$(brew --prefix mysql-client)/bin` を PATH に足す |
 | Claude Code | |
-| Google Books API キー（任意・推奨） | `my-app/.env.local` に `GOOGLE_BOOKS_API_KEY=` で書く。取得手順は `my-app/docs/setup.md`「Google Books API キー」。`bin/reset-phase.sh` でも消えない |
+| Google Books API キー（任意・推奨） | `my-app/.env.local` を**ご自身で作り**、`GOOGLE_BOOKS_API_KEY=<キー>` と手で書く（Claude Code はこのファイルを読み書きできない設定）。取得手順は `my-app/docs/setup.md`「Google Books API キー」。`bin/reset-phase.sh` でも消えない |
 
 `cd my-app && bin/doctor.sh` で検査できます。
 
