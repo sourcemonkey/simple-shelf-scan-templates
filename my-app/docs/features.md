@@ -99,7 +99,7 @@ ISBN として処理するときは `navigator.vibrate?.(100)` と短いビー�
 （結果カードは `lookups/_result.html.erb` を使う）。枠は Stimulus の target にせず、毎回 id で引く
 （登録時の `turbo_stream.replace` で要素ごと差し替わり、target 属性が消えるため）。
 
-`scan` があるとき、`lookups/show` は `_result` に `cancelable: true` を渡す。`_result` はそのとき
+（Phase 4 で作る）`scan` があるとき、`lookups/show` は `_result` に `cancelable: true` を渡す。`_result` はそのとき
 「登録」/「追加する」の右に「キャンセルする」（`button type="button"`、`data-action="scanner#cancel"`）を横に並べ、
 「見つかりませんでした」「ISBN として正しくありません」の表示にも付ける。`scanner#cancel` は枠の `src` と中身を消し、
 直前の値を忘れる（同じ本をすぐ読み直せる）。カメラは止めない。
