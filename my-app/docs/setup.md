@@ -2,6 +2,15 @@
 
 カレントはプロジェクトルート（`compose.yaml` のあるディレクトリ）。
 
+## 前提ツール（ホストの Mac。`bin/doctor.sh` が検査する）
+
+| ツール | 入れ方 |
+|---|---|
+| mise | Ruby は `mise install`（`.tool-versions` のとおり） |
+| Docker Desktop | 入れて起動しておく |
+| mkcert | `brew install mkcert`。ローカル CA の `mkcert -install` は**ユーザー自身が実行する** |
+| mysql-client（`mysql2` gem のビルド用） | `brew install mysql-client` し、`$(brew --prefix mysql-client)/bin` を PATH に足す |
+
 ## バージョン
 
 | ツール | バージョン | 一次情報 |

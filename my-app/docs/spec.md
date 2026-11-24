@@ -13,6 +13,7 @@
   （`lib/tasks/users.rake`）。同じメールアドレスがあればパスワードを更新する。パスワードは 8 文字以上
   （`User` にバリデーションを足す）。成功・失敗を 1 行で出力し、失敗時は終了コード 1。
 - ログイン後は `/`（本棚）へ。
+- ジェネレータの英語の文言（flash・ログイン画面）は日本語にする。
 - `config/routes.rb` の `resource :session` は `only: %i[new create destroy]` に絞る。
 
 ## モデル
@@ -73,6 +74,7 @@ flash を表示する。文言は日本語。
 - フォーム: ISBN・書名・巻数・著者・出版社・出版日・表紙（`file_field`、`accept="image/*"`）。
   `new` には `/lookup`（ISBN で探す）へのリンクを置く。
 - 詳細: 全項目と表紙、編集・削除。
+- flash: 作成「登録しました: <書名>」・更新「更新しました: <書名>」・削除「削除しました: <書名>」（書名は `display_title`）。
 
 ### 結果カード（`lookups/_result.html.erb`）
 
@@ -89,7 +91,7 @@ locals は `isbn13:`（不正なら `nil`）・`result:`（書誌。無ければ
 
 「登録」「追加する」は `button_to scanned_books_path, params: { isbn: }`。
 `scanned_books#create` は書誌を**サーバー側でもう一度取得し**（クライアントから書誌を受け取らない）、
-登録できたら `turbo_stream.replace "lookup_result"` で「登録しました: <書名>」（詳細へのリンク付き）を返す。
+登録できたら `turbo_stream.replace "lookup_result"` で「登録しました: <書名>」（詳細へのリンク付き。`data-turbo-frame="_top"`）を返す。
 書誌が見つからない・不正な ISBN なら同じ枠に理由を出し、ステータスは 422。
 差し替える中身も `<turbo-frame id="lookup_result">` で囲む（`/scan` が続けて `src` を設定するため）。
 `/scan` から開いたときだけ「キャンセルする」を並べる（`docs/features.md`「読み取った値の扱い」）。
