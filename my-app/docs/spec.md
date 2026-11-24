@@ -13,7 +13,9 @@
   （`lib/tasks/users.rake`）。同じメールアドレスがあればパスワードを更新する。パスワードは 8 文字以上
   （`User` にバリデーションを足す）。成功・失敗を 1 行で出力し、失敗時は終了コード 1。
 - ログイン後は `/`（本棚）へ。
-- ジェネレータの英語の文言（flash・ログイン画面）は日本語にする。
+- ログイン画面（ジェネレータの英語の文言を置き換える）: 見出し「ログイン」、ラベル「メールアドレス」「パスワード」、
+  ボタン「ログイン」。失敗の alert は「メールアドレスまたはパスワードが正しくありません。」、
+  回数制限（`rate_limit`）の alert は「しばらくしてからもう一度お試しください。」。
 - `config/routes.rb` の `resource :session` は `only: %i[new create destroy]` に絞る。
 
 ## モデル
@@ -36,10 +38,11 @@
 
 - 「必須」は `null: false` とモデルの `presence` の両方。`created_at` にインデックス。
 - `has_one_attached :cover`。JPEG / PNG / WebP、5MB まで（gem を足さず `validate` で検査する）。
+  エラーは「は JPEG / PNG / WebP のいずれかにしてください」「は 5MB 以下にしてください」。
   表示は元画像をそのまま CSS で縮める（variant を使わない）。
 - `isbn13` は保存前に `Isbn.normalize` で正規化する。空なら NULL、正規化できなければ
   「は正しい ISBN ではありません」のエラー。
-- 属性名は `config/locales/ja.yml` に置く: isbn13=ISBN、title=書名、volume=巻、authors=著者、publisher=出版社、
+- 属性名は `config/locales/ja.yml` に置く: isbn13=ISBN、title=書名、volume=巻数、authors=著者、publisher=出版社、
   published_on=出版日、cover=表紙（エラーが「ISBNは正しい ISBN ではありません」「書名を入力してください」になる）。
 - `display_title`: 画面に出す書名。`volume` があれば `title` + 半角スペース + `volume`（例: `ファイブスター物語 19`）。
   レーベル（シリーズ名）は付けない。一覧・詳細の見出し・結果カード・「登録しました」はこれを使う。
@@ -53,9 +56,13 @@
 
 ## 画面とルーティング
 
-レイアウトは Bootstrap の CSS だけを使う（JS は使わない）。ナビバー: 本棚 / スキャン / ISBN で探す /
-手入力で登録 / ログアウト。ナビバーは `navbar-expand`（折りたたまない。開閉に JS が要るため）。
-flash を表示する。文言は日本語。
+レイアウトは Bootstrap の CSS だけを使う（JS は使わない）。
+
+- ナビバー: ログイン中だけ表示する。左から 本棚 / スキャン / ISBN で探す / 手入力で登録、右端に「ログアウト」
+  （`button_to session_path, method: :delete`、`btn btn-outline-secondary btn-sm`）。
+  `navbar-expand`（折りたたまない。開閉に JS が要るため）。
+- flash: `main` の先頭に、`notice` は `alert alert-success`、`alert` は `alert alert-danger` で出す。
+- 各画面の見出しは `h1.h3`。
 
 | メソッド | パス | アクション | 内容 |
 |---|---|---|---|
@@ -70,11 +77,24 @@ flash を表示する。文言は日本語。
 
 ### 蔵書の画面（`books`）
 
-- 一覧: 表紙のサムネイル（無ければ灰色の枠）・書名・著者。検索フォーム（`q`）。
-- フォーム: ISBN・書名・巻数・著者・出版社・出版日・表紙（`file_field`、`accept="image/*"`）。
-  `new` には `/lookup`（ISBN で探す）へのリンクを置く。
-- 詳細: 全項目と表紙、編集・削除。
+| 画面 | 見出し | 内容 |
+|---|---|---|
+| 一覧 | 本棚 | 検索欄（プレースホルダー「書名・著者・出版社で検索」）+「検索」ボタン。`list-group` で 1 冊 1 行: サムネイル（48×68px、`object-fit: cover`。表紙が無ければ同じ大きさの `bg-secondary-subtle` の枠）・書名（詳細へのリンク）・著者。0 件（検索で該当なしを含む）は「蔵書がありません。」 |
+| `new` | 手入力で登録 | 見出しの下に「ISBN で探す」（`/lookup` へのリンク）、その下にフォーム |
+| `edit` | 編集 | フォーム |
+| 詳細 | 書名（`display_title`） | 左に表紙（無ければ縦横比 5:7 の灰色の枠）、右に項目の一覧（`dl`）と「編集」「削除」「本棚へ戻る」 |
+
+- フォームのラベルは ISBN・書名・巻数・著者・出版社・出版日（プレースホルダー「YYYY / YYYY-MM / YYYY-MM-DD」）・表紙
+  （`file_field`、`accept="image/*"`）。ボタンは「保存」、横に「キャンセル」リンク（`new` は本棚へ、`edit` は詳細へ）。
+  エラーはフォームの上に `alert alert-danger` で `full_messages` を並べる。
+- 詳細の項目は ISBN・書名・巻数・著者・出版社・出版日・取得元。取得元は `manual`=手入力、`ndl`=国立国会図書館サーチ、
+  `google`=Google Books と表示する。
 - flash: 作成「登録しました: <書名>」・更新「更新しました: <書名>」・削除「削除しました: <書名>」（書名は `display_title`）。
+
+### ISBN で探す（`/lookup`）
+
+見出し「ISBN で探す」。ISBN の入力欄（ラベルは `visually-hidden`、プレースホルダー「ISBN（例: 9784101010014）」、
+`inputmode="numeric"`、`autofocus`）+「探す」ボタン（GET）。`isbn` が無い・空ならフォームだけで、結果カードを出さない。
 
 ### 結果カード（`lookups/_result.html.erb`）
 
@@ -84,15 +104,16 @@ locals は `isbn13:`（不正なら `nil`）・`result:`（書誌。無ければ
 
 | 状況 | 表示 |
 |---|---|
-| 書誌あり・未所持 | 表紙（取得元の URL をそのまま `img` に）・書名・著者・出版社 +「登録」 |
+| 書誌あり・未所持 | `card` に表紙（72×102px、`object-fit: cover`。取得元の URL をそのまま `img` に。無ければ同じ大きさの灰色の枠）・書名（`h2.h5`）・著者・出版社 +「登録」（`btn btn-primary`） |
 | 書誌あり・所持済み | 上記 +「登録済みです（N 冊）。もう 1 冊追加しますか？」+「追加する」 |
-| 書誌なし | 「見つかりませんでした」+「手入力で登録」（`/books/new?isbn=<isbn13>`。`data-turbo-frame="_top"`） |
-| ISBN として不正 | 「ISBN として正しくありません」 |
+| 書誌なし | `alert alert-warning` に「見つかりませんでした」+「手入力で登録」（`/books/new?isbn=<isbn13>`。`data-turbo-frame="_top"`） |
+| ISBN として不正 | `alert alert-warning` に「ISBN として正しくありません」 |
 
 「登録」「追加する」は `button_to scanned_books_path, params: { isbn: }`。
 `scanned_books#create` は書誌を**サーバー側でもう一度取得し**（クライアントから書誌を受け取らない）、
-登録できたら `turbo_stream.replace "lookup_result"` で「登録しました: <書名>」（詳細へのリンク付き。`data-turbo-frame="_top"`）を返す。
-書誌が見つからない・不正な ISBN なら同じ枠に理由を出し、ステータスは 422。
+登録できたら `turbo_stream.replace "lookup_result"` で `alert alert-success` の「登録しました: <書名>」
+（書名が詳細へのリンク。`data-turbo-frame="_top"`）を返す。
+書誌が見つからない・不正な ISBN なら同じ枠に上の表の「書誌なし」「ISBN として不正」と同じ表示を出し、ステータスは 422。
 差し替える中身も `<turbo-frame id="lookup_result">` で囲む（`/scan` が続けて `src` を設定するため）。
 `/scan` から開いたときだけ「キャンセルする」を並べる（`docs/features.md`「読み取った値の扱い」）。
 `scanned_books#create` が返す 422 の枠には付けない。

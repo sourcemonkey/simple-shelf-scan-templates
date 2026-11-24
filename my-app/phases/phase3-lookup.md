@@ -4,7 +4,7 @@
 
 ## 読む docs
 
-`docs/features.md`（「書誌情報の取得」と、「バーコードスキャン」の「読み取った値の扱い」「テスト」）、`docs/spec.md`（「画面とルーティング」の `/lookup` `/scanned_books` と「結果カード」）。
+`docs/features.md`（「書誌情報の取得」と、「バーコードスキャン」の「読み取った値の扱い」「テスト」）、`docs/spec.md`（「画面とルーティング」の `/lookup` `/scanned_books` と「ISBN で探す」「結果カード」）。
 
 ## 実行手順
 

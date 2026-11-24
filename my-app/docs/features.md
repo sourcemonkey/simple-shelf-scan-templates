@@ -68,8 +68,8 @@ curl -fsSL -o vendor/javascript/zxing-browser.min.js https://cdn.jsdelivr.net/np
 
 ### 画面（`scans/show.html.erb` + `app/javascript/controllers/scanner_controller.js`）
 
-- スマホで結果カードまでスクロール無しで見えるよう、上から次の順に詰めて置く（見出しは `visually-hidden`）。
-  - 1 行のボタン: 「カメラを起動」「停止」
+- スマホで結果カードまでスクロール無しで見えるよう、上から次の順に詰めて置く（見出し「バーコードスキャン」は `visually-hidden`）。
+  - 1 行のボタン: 「カメラを起動」（`btn btn-primary`）「停止」（`btn btn-outline-secondary`。起動するまで `disabled`）
   - `<video>`（`height: 300px; object-fit: cover`。横長に切り抜いて表示する）
   - 状態表示、`<turbo-frame id="lookup_result">`
 - 「カメラを起動」のクリックで開始する（iOS はユーザー操作が無いとカメラと音を使えない）。
@@ -80,8 +80,18 @@ curl -fsSL -o vendor/javascript/zxing-browser.min.js https://cdn.jsdelivr.net/np
   戻り値の `controls.stop()` を「停止」と Stimulus の `disconnect()` で必ず呼ぶ。
 - 起動後、`videoElement.srcObject` の映像トラックの `getCapabilities()` を見て、対応していれば
   `applyConstraints({ advanced: [{ focusMode: "continuous" }, { zoom: 2 }] })` をかける（zoom は min〜max に収める。失敗は無視）。
-- カメラが使えないときは理由を表示する（`NotAllowedError`: 許可されていない / `NotFoundError`: カメラが無い /
-  それ以外: エラー名）。
+- 状態表示（`role="status"`）の文言:
+
+  | 時点 | 文言 |
+  |---|---|
+  | 初期 | 「カメラを起動」を押してください |
+  | 起動中 | カメラを起動しています… |
+  | 起動後・キャンセル後 | バーコードを映してください |
+  | 停止後 | 停止しました |
+  | ISBN として処理したとき | <値> を読み取りました |
+  | `NotAllowedError` | カメラが許可されていません |
+  | `NotFoundError` | カメラが見つかりません |
+  | それ以外のエラー | カメラを使えません（<エラー名>） |
 
 ### 読み取った値の扱い
 
@@ -91,7 +101,7 @@ curl -fsSL -o vendor/javascript/zxing-browser.min.js https://cdn.jsdelivr.net/np
 | それ以外（192 で始まる価格コードなど） | 黙って無視する |
 | 直前 3 秒以内に処理したのと同じ値 | 無視する（二重読み取り防止） |
 
-ISBN として処理するときは `navigator.vibrate?.(100)` と短いビープ音（Web Audio。`AudioContext` は
+ISBN として処理するときは `navigator.vibrate?.(100)` とビープ音（Web Audio。880Hz のサイン波を 0.12 秒、gain 0.1。`AudioContext` は
 「カメラを起動」のクリックで作る）で知らせ、`lookup_result` の `src` を `/lookup?isbn=<値>&scan=1` にする
 （結果カードは `lookups/_result.html.erb` を使う）。枠は Stimulus の target にせず、毎回 id で引く
 （登録時の `turbo_stream.replace` で要素ごと差し替わり、target 属性が消えるため）。

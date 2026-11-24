@@ -6,7 +6,7 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 
 ## 読む docs
 
-`docs/setup.md`（全体）、`docs/spec.md`（「認証」「seeds」「テスト」）。
+`docs/setup.md`（全体）、`docs/spec.md`（「認証」「画面とルーティング」の冒頭（ナビバー・flash）「seeds」「テスト」）。
 
 ## 前提
 
