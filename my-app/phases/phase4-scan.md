@@ -10,8 +10,8 @@
 
 1. `docs/features.md`「ライブラリ」のとおり `vendor/javascript/zxing-browser.min.js` を置く。
 2. `ScansController#show`、`scans/show.html.erb`、`scanner_controller.js`、ルート。ナビバーに「スキャン」を足す。
-   `lookups/show.html.erb` と `lookups/_result.html.erb` に「キャンセルする」を足す（`docs/features.md`「読み取った値の扱い」）。
-3. テスト（`docs/features.md` のスキャンの「テスト」）。`bin/rubocop -a` → `bin/ci` が終了コード 0。
+   結果カードの「キャンセルする」は Phase 3 で作ってある。
+3. テスト（`docs/features.md` のスキャンの「テスト」。`/lookup` の項目は Phase 3 で済んでいる）。`bin/rubocop -a` → `bin/ci` が終了コード 0。
 4. 本番構成の検証:
    - `.env.production.example` を `.env.production` にコピーし、`SECRET_KEY_BASE` を `bin/rails secret` の値に、
      パスワードを適当な値にする（`.env.production` は追跡しない）。

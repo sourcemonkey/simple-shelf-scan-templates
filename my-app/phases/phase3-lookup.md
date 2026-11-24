@@ -4,7 +4,7 @@
 
 ## 読む docs
 
-`docs/features.md`（「書誌情報の取得」）、`docs/spec.md`（「画面とルーティング」の `/lookup` `/scanned_books` と「結果カード」）。
+`docs/features.md`（「書誌情報の取得」と、「バーコードスキャン」の「読み取った値の扱い」「テスト」）、`docs/spec.md`（「画面とルーティング」の `/lookup` `/scanned_books` と「結果カード」）。
 
 ## 実行手順
 
@@ -17,7 +17,8 @@
    Google Books は API キーをコマンドに出さないため呼ばず、`docs/features.md` の表の項目どおりに手で書く。
 4. `LookupsController#show`、`ScannedBooksController#create`、`lookups/_result.html.erb`、ルート。
    ナビバーに「ISBN で探す」を足し、`books/new` に `/lookup` へのリンクを置く（`docs/spec.md`「蔵書の画面」）。
-5. テスト（`docs/features.md`「テスト」の観点すべて）。
+   結果カードの `cancelable`・「キャンセルする」もここで作る（`docs/features.md`「読み取った値の扱い」）。
+5. テスト（`docs/features.md`「書誌情報の取得」の「テスト」の観点すべてと、「バーコードスキャン」の「テスト」の `/lookup` の項目）。
 6. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
 7. 実サーバーで 1 回だけ確かめる（ネットワークに接続できる場合のみ）: `bin/rails server` を `run_in_background` で起動し、
    URL は `https://localhost:3000` から始め、引用符で囲む（`?` を含むため）。
@@ -37,4 +38,4 @@
 
 ## やらないこと
 
-スキャン画面と、結果カードの `cancelable`・「キャンセルする」（Phase 4）。
+スキャン画面（`scans#show`・`scanner_controller.js`。Phase 4）。

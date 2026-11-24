@@ -12,7 +12,7 @@
 
    | フェーズ | 期待 |
    |---|---|
-   | 1 | `my-app/Gemfile` が**無い**。`docker volume ls --filter name=simple-shelf-scan_db-data --quiet` が 0 行 |
+   | 1 | `ls my-app` の出力に `Gemfile` が**無い**。`docker volume ls --filter name=simple-shelf-scan_db-data --quiet` が 0 行 |
    | 2 以降 | `my-app/Gemfile` が**ある**。上のボリュームが 1 行 |
 
 2. `docker info` が成功する。
@@ -27,6 +27,7 @@
 
 | 使えない形 | 代わり |
 |---|---|
+| `Grep` / `Glob` ツール（このセッションに無い） | Bash の `grep -rn` / `ls` |
 | `cd x && ...` | `cd` を単独で実行し、直後に `pwd` |
 | 出力リダイレクト（`> file`） | 出力はツール結果で読む。長時間のものは `run_in_background` |
 | 変数を含む形（`echo $?`・`${PIPESTATUS[0]}`） | 単独で実行する。0 以外の終了コードはツール結果に `Exit code N` と出る |

@@ -18,7 +18,7 @@
 | 国立国会図書館サーチ | `NdlSearchClient` | `GET https://ndlsearch.ndl.go.jp/api/opensearch?isbn=<isbn13>`（RSS / XML） | 最初の `item` の `dc:title` / `dcndl:volume`（巻数）/ `dc:creator`（正規化して重複を除き、`、` で連結）/ `dc:publisher` / `dcterms:issued` |
 | Google Books | `GoogleBooksClient` | `GET https://www.googleapis.com/books/v1/volumes?q=isbn:<isbn13>`（`GOOGLE_BOOKS_API_KEY` があれば `&key=`） | `items[0].volumeInfo` の `title`（`subtitle` があれば全角空白で連結）/ `authors` / `publisher` / `publishedDate` / `imageLinks.thumbnail`（`http:` は `https:` にする）。巻数は取らない（`nil`） |
 
-- クラスはすべて `app/services/`。HTTP は Ruby 標準の `Net::HTTP`（HTTP 用の gem を足さない）。
+- クラスはすべて `app/services/`。HTTP は Ruby 標準の `Net::HTTP`（使うファイルの先頭で `require "net/http"`。HTTP 用の gem を足さない）。
   リクエストヘッダーに `User-Agent: ShelfScan` を付ける。接続・読み取りのタイムアウトは各 3 秒。
   429 は 1 秒待って 1 回だけ再試行する（待ちはテストで差し替えられるようにする）。
   タイムアウト・429（再試行後も）・5xx・解析失敗は「その取得元では見つからない」として次へ進み、`Rails.logger.warn` を出す。

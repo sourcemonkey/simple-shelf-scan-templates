@@ -38,6 +38,8 @@
   表示は元画像をそのまま CSS で縮める（variant を使わない）。
 - `isbn13` は保存前に `Isbn.normalize` で正規化する。空なら NULL、正規化できなければ
   「は正しい ISBN ではありません」のエラー。
+- 属性名は `config/locales/ja.yml` に置く: isbn13=ISBN、title=書名、volume=巻、authors=著者、publisher=出版社、
+  published_on=出版日、cover=表紙（エラーが「ISBNは正しい ISBN ではありません」「書名を入力してください」になる）。
 - `display_title`: 画面に出す書名。`volume` があれば `title` + 半角スペース + `volume`（例: `ファイブスター物語 19`）。
   レーベル（シリーズ名）は付けない。一覧・詳細の見出し・結果カード・「登録しました」はこれを使う。
 - `scope :search, ->(q)`: `CONCAT_WS(' ', title, volume)` / `authors` / `publisher` の部分一致（OR）。`sanitize_sql_like` を通す。
@@ -91,6 +93,7 @@ locals は `isbn13:`（不正なら `nil`）・`result:`（書誌。無ければ
 書誌が見つからない・不正な ISBN なら同じ枠に理由を出し、ステータスは 422。
 差し替える中身も `<turbo-frame id="lookup_result">` で囲む（`/scan` が続けて `src` を設定するため）。
 `/scan` から開いたときだけ「キャンセルする」を並べる（`docs/features.md`「読み取った値の扱い」）。
+`scanned_books#create` が返す 422 の枠には付けない。
 
 ## seeds（`db/seeds.rb`）
 
