@@ -8,6 +8,11 @@ Rails 8（フルスタック）+ MySQL のアプリを Claude Code に 4 フェ�
 - **`my-app/` のフェーズ生成物（Rails アプリ本体）はコミットしない。**
 - 稼働先はローカルの Mac。インターネット公開・stg 環境の懸念は論点にしない。
 
+## フックとエージェント
+
+`.claude/hooks/` と `.claude/agents/bulk-reader.md` は対話セッションとトライアルの子セッションの両方に効く。
+`~/.claude/` に同名のフックがあっても、このリポジトリではこちらだけが動く。中身を変えたら `~/.claude/` 側にも同じ変更を入れる。
+
 ## patches/
 
 ヘッドレス実行（`prompts/trial-phase.md`）が判断を仰ぐ事項を `patches/issue-phase<N>-<slug>.md` に残す。
@@ -26,6 +31,10 @@ Rails 8（フルスタック）+ MySQL のアプリを Claude Code に 4 フェ�
 `CLAUDE.md` / `docs/` / `phases/` / `.claude/` / `prompts/` は読まれるたびにトークンを使う。
 「何をするか」だけを書き、経緯・日付・観測したエラーはコミットメッセージへ。
 注記は「これが無いと実行結果が変わるか」に答えられるものだけ残す。
+
+画面に出る値（見出し・ラベル・ボタン・flash・エラー・状態表示の文言、サイズ・Bootstrap のクラス）で、
+手順書や docs に無く実装者が決めたものを見つけたら、「直さない」とせず `my-app/docs/`（`spec.md` / `features.md`）に
+具体的な値で定義する。画面に出ない内部実装（クラス構成・戻り値の形など）は対象外。
 
 `my-app/` 配下は `bin/init-project.sh` で利用者のリポジトリへコピーされる（`phases/` と `scaffold-only` マーカー内は除く）。
 `prompts/`・`patches/`・トライアルへの言及を書かない。

@@ -1,6 +1,10 @@
 {
   "env": {
-    "LANG": "ja_JP.UTF-8"
+    "LANG": "ja_JP.UTF-8",
+    "SHUNT_MIN_LINES": "350",
+    "SHUNT_MAX_BYTES": "50000",
+    "SHUNT_AUTO_LINES": "2000",
+    "SHUNT_AUTO_BYTES": "200000"
   },
   "permissions": {
     "allow": [
@@ -60,6 +64,40 @@
       "Bash(bin/rails db:schema:load*)",
       "Bash(docker compose down -v*)",
       "Bash(docker compose -f compose.production.yaml down -v*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/limit-guard.sh",
+            "timeout": 19800
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check_file_size.py",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check_bash_read.py",
+            "timeout": 15
+          }
+        ]
+      }
     ]
   }
 }

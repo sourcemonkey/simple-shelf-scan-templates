@@ -19,8 +19,10 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
 ```
 .
 ├── CLAUDE.md                  ← キット開発のルール
-├── .claude/settings.json      ← ヘッドレストライアル用の許可リスト（ルートで起動したとき）
+├── .claude/settings.json      ← ヘッドレストライアル用の許可リストとフックの登録（ルートで起動したとき）
 ├── .claude/commands/          ← /simple-shelf-scan-templates-trial（トライアルの実行と洗い出し）
+├── .claude/hooks/             ← 大きいファイルの全文読みを止める（shunt-lite）・5 時間枠の超過時に待つ（limit-guard）
+├── .claude/agents/            ← bulk-reader（止められたファイルの要点を答える読み取り役）
 ├── bin/
 │   ├── run-trial.sh           ← フェーズごとに別セッションでヘッドレス実行
 │   ├── reset-phase.sh         ← my-app/ を Phase N の直前に戻す
@@ -79,7 +81,8 @@ bin/reset-phase.sh 1     # テンプレート状態へ（DB も破棄）
 bin/run-trial.sh 1 4     # フェーズごとに別セッションで実行（既定モデル: sonnet）
 ```
 
-成功したフェーズは `~/claude-trial-snapshots/simple-shelf-scan/phase<N>/` に保存されます。途中からやり直すときは:
+成功したフェーズは `CC_TRIAL_SNAPSHOT_DIR`（既定 `~/claude-trial-snapshots/simple-shelf-scan`）の `phase<N>/` に保存されます。
+ログは `CC_TRIAL_LOG_DIR`（既定 `~/claude-trial-logs/simple-shelf-scan`）に残ります。途中からやり直すときは:
 
 ```sh
 bin/reset-phase.sh 3     # Phase 2 の完了時点へ戻す

@@ -5,3 +5,7 @@
 # Claude Code の個人ローカル設定
 **/.claude/settings.local.json
 CLAUDE.local.md
+
+# shunt-lite のモード切り替え（各自の手元の状態）
+.claude/shunt-on
+.claude/shunt-off
