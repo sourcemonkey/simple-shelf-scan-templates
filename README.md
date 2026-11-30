@@ -3,16 +3,14 @@
 Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプリを **4 フェーズ**で生成させるテンプレートキット。
 題材は、書籍のバーコードをスキャンして作る蔵書管理アプリ **ShelfScan**（自宅 LAN 内・利用者 1 人）。
 
-[shelf-scan-templates](../shelf-scan-templates)（Rails API + React SPA・8 フェーズ）を簡素化したもの。
-
-| | 元のキット | このキット |
-|---|---|---|
-| 構成 | Rails API + React / TypeScript / Vite + nginx | Rails 単体（ERB + Hotwire + importmap。Node.js 不要） |
-| HTTPS | Vite / nginx が mkcert の証明書で終端 | Puma が mkcert の証明書で直接 HTTPS |
-| 機能 | 複数ユーザー・公開本棚・管理画面・タグ・評価・CSV | ログイン（1 人）・手入力 CRUD・書誌情報の取得・スキャン |
-| フェーズ | 8 | 4 |
-| 手順書の置き場 | `.claude/commands/`（ヘッドレスでは書けず edit パッチ経由） | `my-app/phases/`（ヘッドレスでも直接直せる） |
-| トライアル | トークン集計・スナップショット（DB ダンプ込み）・watch | 実行・リセット・スナップショット（ファイルのみ） |
+| 項目 | 内容 |
+|---|---|
+| 構成 | Rails 単体（ERB + Hotwire + importmap。Node.js 不要） |
+| HTTPS | Puma が mkcert の証明書で直接 HTTPS |
+| 機能 | ログイン（1 人）・手入力 CRUD・書誌情報の取得・スキャン |
+| フェーズ | 4 |
+| 手順書の置き場 | `my-app/phases/` |
+| トライアル | 実行・リセット・スナップショット（ファイルのみ） |
 
 ## 構成
 
