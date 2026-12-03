@@ -31,6 +31,10 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
     ├── CLAUDE.md              ← プロジェクトのルール（scaffold-only 範囲はコピー時に削除）
     ├── .claude/commands/      ← /phase <N>・/verify
     ├── phases/                ← フェーズ 1〜4 の手順書（コピーしない）
+    │   ├── phase1-foundation.md ← 雛形・認証・HTTPS
+    │   ├── phase2-books.md      ← 蔵書の手入力 CRUD・表紙
+    │   ├── phase3-lookup.md     ← 書誌情報の取得
+    │   └── phase4-scan.md       ← バーコードスキャン・本番構成・README
     ├── docs/
     │   ├── setup.md           ← バージョン・生成・設定・証明書・本番 Docker・バックアップ
     │   ├── spec.md            ← 認証・モデル・画面・seeds
@@ -40,6 +44,20 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
     ├── compose.yaml           ← 開発用 MySQL
     └── compose.production.yaml ← 本番構成（web + db）
 ```
+
+## フェーズの手順書
+
+`/phase <N>` は `my-app/phases/phase<N>-*.md` を読んで実行します。各手順書は「読む docs」「実行手順」「完了基準」
+「やらないこと」（Phase 4 は代わりに「ユーザーが手で確認すること」）で構成されます。
+
+| ファイル | 作るもの | 読む docs | 完了基準の要点 |
+|---|---|---|---|
+| `phase1-foundation.md` | `bin/doctor.sh` の検査、Rails 8 の生成、gem・設定・mkcert の HTTPS、認証（パスワードリセットなし・`users:create` タスク）、仮の本棚、seeds（ユーザーのみ） | `setup.md` 全体、`spec.md` の認証・ナビバー・seeds・テスト | `bin/ci` が 0、実サーバーの `https://localhost:3000/up` が 200 |
+| `phase2-books.md` | Active Storage、`Book` モデルと `Isbn` モジュール、`BooksController` の 7 アクションとビュー、ナビバーの「手入力で登録」 | `spec.md` のモデル・画面・seeds・テスト | `bin/ci` が 0 |
+| `phase3-lookup.md` | NDL サーチ → Google Books の書誌取得（`Net::HTTP` のみ）、表紙のダウンロード、`/lookup` と `/scanned_books`、結果カード | `features.md` の書誌情報の取得、`spec.md` の `/lookup` まわり | テストで外部に接続しない、`bin/ci` が 0 |
+| `phase4-scan.md` | zxing-browser によるスキャン画面（`/scan`）、本番構成（`compose.production.yaml`）の起動検証、アプリの `README.md` | `features.md` のバーコードスキャン、`setup.md` の本番構成・バックアップ・証明書 | `bin/ci` が 0、本番構成の `https://localhost/up` が 200 |
+
+`phases/` は `bin/init-project.sh` で独立させるときにコピーされません。
 
 ## 前提
 
