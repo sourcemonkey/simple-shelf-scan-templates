@@ -34,7 +34,7 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
     │   ├── phase1-foundation.md ← 雛形・認証・HTTPS
     │   ├── phase2-books.md      ← 蔵書の手入力 CRUD・表紙
     │   ├── phase3-lookup.md     ← 書誌情報の取得
-    │   └── phase4-scan.md       ← バーコードスキャン・本番構成・README
+    │   └── phase4-scan.md       ← バーコードスキャン・本番構成・アプリの README
     ├── docs/
     │   ├── setup.md           ← バージョン・生成・設定・証明書・本番 Docker・バックアップ
     │   ├── spec.md            ← 認証・モデル・画面・seeds
@@ -85,7 +85,7 @@ claude
 /phase 1  → /verify    雛形・認証・HTTPS
 /phase 2  → /verify    蔵書の手入力 CRUD・表紙
 /phase 3  → /verify    書誌情報の取得（国立国会図書館サーチ → Google Books）
-/phase 4  → /verify    バーコードスキャン・本番構成・README
+/phase 4  → /verify    バーコードスキャン・本番構成・アプリの README
 ```
 
 フェーズの切れ目で `/clear` すると文脈が積み上がりません。
