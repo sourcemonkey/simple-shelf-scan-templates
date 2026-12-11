@@ -11,7 +11,7 @@
 1. `docs/features.md`「ライブラリ」のとおり `vendor/javascript/zxing-browser.min.js` を置く。
 2. `ScansController#show`、`scans/show.html.erb`、`scanner_controller.js`、ルート。ナビバーに「スキャン」を足す。
    結果カードの「キャンセルする」は Phase 3 で作ってある。
-3. テスト（`docs/features.md` のスキャンの「テスト」。`/lookup` の項目は Phase 3 で済んでいる）。`bin/rubocop -a` → `bin/ci` が終了コード 0。
+3. テスト（`docs/features.md` のスキャンの「テスト」。`/lookup` の項目は Phase 3 で済んでいる）。`bin/rubocop -a` → `bin/ci-brief.sh` が終了コード 0。
 4. 本番構成の検証:
    - `.env.production.example` を `.env.production` にコピーし、`SECRET_KEY_BASE` を `bin/rails secret` の値に、
      パスワードを適当な値にする（`.env.production` は追跡しない）。
@@ -25,7 +25,7 @@
 
 ## 完了基準
 
-- [ ] `bin/ci` が終了コード 0
+- [ ] `bin/ci-brief.sh` が終了コード 0
 - [ ] 本番構成で `https://localhost/up` が 200、`users:create` が成功
 - [ ] README に上記の各節がある
 - [ ] `.env.production` が除外対象

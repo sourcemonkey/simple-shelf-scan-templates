@@ -40,7 +40,7 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
    Bootstrap は `docs/setup.md`「Bootstrap」のとおり置く。ナビバーはこの時点では「本棚」と「ログアウト」だけ。
 9. `db/seeds.rb` はユーザーだけ作る（蔵書は Phase 2）。
 10. テスト: `docs/spec.md`「テスト」の `users:create` タスクと認証。
-11. `bin/rails db:prepare` → `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
+11. `bin/rails db:prepare` → `bin/rubocop -a` → `bin/ci-brief.sh`。終了コード 0 になるまで直す。
 12. 実サーバー: `bin/rails server` を Bash の `run_in_background` で起動し、
     `curl -fsS --retry 15 --retry-connrefused --retry-delay 1 https://localhost:3000/up` が 200、
     `curl -fsS https://localhost:3000/session/new` にログインフォームがあることを確かめ、`pkill -f "rails server|puma"` で止める。
@@ -52,7 +52,7 @@ Rails アプリを生成し、MySQL・認証・HTTPS の開発サーバーまで
 - [ ] 手順 4 の gem・`bcrypt` と、`docs/setup.md`「設定」の表がすべて反映されている
 - [ ] `.env.example` が追跡対象、`.env` と `certs/*.pem` と `config/master.key` が除外対象（`git check-ignore -v` で確かめる）
 - [ ] パスワードリセット関連のファイル・ルートが残っていない（`bin/rails routes | grep password` が空）
-- [ ] `bin/ci` が終了コード 0
+- [ ] `bin/ci-brief.sh` が終了コード 0
 - [ ] 実サーバーの `https://localhost:3000/up` が 200
 
 ## やらないこと

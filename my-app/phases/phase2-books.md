@@ -16,12 +16,12 @@
 5. seeds に蔵書 3 冊、`test/fixtures/books.yml` に 2 冊。
 6. テスト: `docs/spec.md`「テスト」の `Isbn`・`Book`・`BooksController`。
    `fixture_file_upload` 用の画像は `cp public/icon.png test/fixtures/files/cover.png` で用意する。
-7. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
+7. `bin/rubocop -a` → `bin/ci-brief.sh`。終了コード 0 になるまで直す。
 
 ## 完了基準
 
 - [ ] books のカラム・制約・インデックスが `docs/spec.md` と一致（`db/schema.rb` で確かめる）
-- [ ] `bin/ci` が終了コード 0
+- [ ] `bin/ci-brief.sh` が終了コード 0
 - [ ] `bin/rails routes` に `docs/spec.md` の `/` と `/books` のルートがあり、余計なルートが無い
   （`/up` と `rails/`・`active_storage`・`turbo` で始まるフレームワークのルートは対象外）
 

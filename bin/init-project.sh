@@ -52,6 +52,6 @@ git -C "${DEST}" init -q -b main
 
 echo "✅ ${DEST} にコピーしました。"
 echo "   次: cd ${DEST} && cp .env.example .env && bin/setup-certs.sh && docker compose up -d --wait db && bin/setup"
-if grep -rn "phases/\|/phase \|scaffold\|Phase [0-9]" "${DEST}/CLAUDE.md" "${DEST}/docs" "${DEST}/.claude" "${DEST}/bin/doctor.sh" 2>/dev/null; then
+if grep -rn "phases/\|/phase \|scaffold\|Phase [0-9]" "${DEST}/CLAUDE.md" "${DEST}/docs" "${DEST}/.claude" "${DEST}/bin/doctor.sh" "${DEST}/bin/ci-brief.sh" 2>/dev/null; then
   echo "⚠ 上の行にキット由来の記述が残っています。" >&2
 fi

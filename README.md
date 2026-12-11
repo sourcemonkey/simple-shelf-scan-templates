@@ -40,6 +40,7 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
     │   ├── spec.md            ← 認証・モデル・画面・seeds
     │   └── features.md        ← 書誌情報の取得・バーコードスキャン
     ├── bin/doctor.sh          ← 環境の検査
+    ├── bin/ci-brief.sh        ← bin/ci の要点だけを出す
     ├── bin/setup-certs.sh     ← mkcert で証明書を発行
     ├── compose.yaml           ← 開発用 MySQL
     └── compose.production.yaml ← 本番構成（web + db）

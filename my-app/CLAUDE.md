@@ -38,7 +38,7 @@ Rails 8.1 のフルスタック（ERB + Hotwire + importmap。Node.js は使わ�
 | 目的 | コマンド |
 |---|---|
 | 環境の検査 | `bin/doctor.sh` |
-| 一括検査（Lint・セキュリティ・テスト・seeds） | `bin/ci` |
+| 一括検査（Lint・セキュリティ・テスト・seeds） | `bin/ci-brief.sh`（`bin/ci` の成否と失敗したステップだけ出す。全文は `log/ci.log`） |
 | テストだけ | `bin/rails test` |
 | 開発サーバー | `bin/dev`（`https://localhost:3000`） |
 | 開発用 DB | `docker compose up -d --wait db` |
@@ -46,7 +46,7 @@ Rails 8.1 のフルスタック（ERB + Hotwire + importmap。Node.js は使わ�
 ## ルール
 
 - **docs が正**: 実装と docs が食い違ったら docs に従う。曖昧なら推測せず質問する。
-- **完了報告の前に `bin/ci` を通す**（終了コード 0）。
+- **完了報告の前に `bin/ci-brief.sh` を通す**（終了コード 0）。
 - **破壊的コマンドは事前確認**: `rm -rf`、`db:drop`、`db:reset`、`docker compose down -v`、`git reset --hard` など。
 - **秘密情報はコードに書かない**: `.env`（API キーは `.env.local`）に置き、キーだけを `.env.example` に書く。
   `.env.local` は利用者が `.env.local.example` から作るファイルなので、作成・編集しない。

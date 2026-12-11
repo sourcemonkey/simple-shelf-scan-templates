@@ -19,7 +19,7 @@
    ナビバーに「ISBN で探す」を足し、`books/new` に `/lookup` へのリンクを置く（`docs/spec.md`「蔵書の画面」）。
    結果カードの `cancelable`・「キャンセルする」もここで作る（`docs/features.md`「読み取った値の扱い」）。
 5. テスト（`docs/features.md`「書誌情報の取得」の「テスト」の観点すべてと、「バーコードスキャン」の「テスト」の `/lookup` の項目）。
-6. `bin/rubocop -a` → `bin/ci`。終了コード 0 になるまで直す。
+6. `bin/rubocop -a` → `bin/ci-brief.sh`。終了コード 0 になるまで直す。
 7. 実サーバーで 1 回だけ確かめる（ネットワークに接続できる場合のみ）: `bin/rails server` を `run_in_background` で起動し、
    URL は `https://localhost:3000` から始め、引用符で囲む（`?` を含むため）。
    `curl -c` で `/session/new` を取得して Cookie を保存し、HTML から `authenticity_token` を読む。
@@ -34,7 +34,7 @@
 
 - [ ] `docs/features.md` の 5 クラスがあり、HTTP は `Net::HTTP` だけで行っている（HTTP 用の gem が増えていない）
 - [ ] テストで外部に接続していない（`WebMock.disable_net_connect!` のまま通る）
-- [ ] `bin/ci` が終了コード 0
+- [ ] `bin/ci-brief.sh` が終了コード 0
 
 ## やらないこと
 

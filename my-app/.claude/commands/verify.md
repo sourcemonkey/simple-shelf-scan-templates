@@ -4,7 +4,7 @@ description: 直前の作業が完了基準を満たしているかセルフチ�
 
 カレントはプロジェクトルート（`compose.yaml` のあるディレクトリ）。
 
-1. `Gemfile` がある場合: `bin/ci` が終了コード 0
+1. `Gemfile` がある場合: `bin/ci-brief.sh` が終了コード 0
 2. `Gemfile` がある場合: `bin/rails db:migrate:status` がすべて `up`
 3. `git status --short -- .` に `.env`・`.env.local`・`.env.production`・`certs/*.pem`・`config/master.key` が出ていない
 4. 直前に実行した手順書の「完了基準」を Read し、各項目を確かめる。
