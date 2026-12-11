@@ -82,7 +82,7 @@ while [ "${phase}" -le "${TO}" ]; do
   session_id="$(uuidgen | tr '[:upper:]' '[:lower:]')"
   echo "[trial-session] phase=${phase} model=${MODEL} transcript=${TRANSCRIPT_DIR}/${session_id}.jsonl" | tee "${log}"
 
-  claude -p --model "${MODEL}" --session-id "${session_id}" "$(cat "${PROMPT_FILE}")
+  claude -p --model "${MODEL}" --session-id "${session_id}" --plugin-dir "${ROOT}/mods/trial-guard" "$(cat "${PROMPT_FILE}")
 
 ---
 

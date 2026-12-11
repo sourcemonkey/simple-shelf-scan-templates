@@ -4,7 +4,7 @@ Rails 8（フルスタック）+ MySQL のアプリを Claude Code に 4 フェ�
 `my-app/` は検証用のサンプル（題材: 蔵書管理アプリ ShelfScan）で、生成 → 検証 → `bin/reset-phase.sh` で破棄、を繰り返す。
 
 - **成果物**: `my-app/CLAUDE.md`・`my-app/docs/`・`my-app/phases/`・`my-app/.claude/`・`my-app/bin/*.sh`・
-  `my-app/compose*.yaml`・`bin/`・`prompts/`。実際にフェーズを走らせて再現するかが唯一の判断基準。
+  `my-app/compose*.yaml`・`bin/`・`prompts/`・`mods/`。実際にフェーズを走らせて再現するかが唯一の判断基準。
 - **`my-app/` のフェーズ生成物（Rails アプリ本体）はコミットしない。**
 - 稼働先はローカルの Mac。インターネット公開・stg 環境の懸念は論点にしない。
 
@@ -12,6 +12,8 @@ Rails 8（フルスタック）+ MySQL のアプリを Claude Code に 4 フェ�
 
 `.claude/hooks/` と `.claude/agents/bulk-reader.md` は対話セッションとトライアルの子セッションの両方に効く。
 `~/.claude/` に同名のフックがあっても、このリポジトリではこちらだけが動く。中身を変えたら `~/.claude/` 側にも同じ変更を入れる。
+
+`mods/trial-guard/` は `bin/run-trial.sh` が `--plugin-dir` で子セッションにだけ読み込む mod。変えたら `claude plugin validate mods/trial-guard` と `claude plugin test mods/trial-guard` を通す。
 
 ## patches/
 

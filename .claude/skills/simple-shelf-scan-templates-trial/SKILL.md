@@ -47,7 +47,7 @@ python3 .claude/skills/simple-shelf-scan-templates-trial/scripts/digest.py <開�
 |---|---|
 | 完了の妥当性 | `status=ok` でも、手順書の完了基準のうちコマンドで確かめられるもの（`bin/ci`・`bin/rails routes`・`git check-ignore` 等）を `my-app/` で実行して照合する。Ruby を使うコマンドは `mise exec -- ` を前に付ける。Phase 4 を含むときは本番構成も `phases/phase4-*.md` 手順 4 のとおり起動して `/up`・`users:create` を確かめ、`down`（ボリュームは残す）で止める |
 | 結末が ok 以外 | `run-trial.sh` の出力の中断理由と、トランスクリプトの最後の数手 |
-| ツールのエラー | 各件の原因。`prompts/trial-phase.md`「ツールの制約」や手順書の書き方で防げたか。「再発」は直前の修正が効いていない |
+| ツールのエラー | 各件の原因。`mods/trial-guard/` の判定・`prompts/trial-phase.md`「ツールの制約」・手順書の書き方で防げたか。「再発」は直前の修正が効いていない |
 | テンプレートの書き換え | 「書き込んだファイル」のテンプレート・キットの各件が、`prompts/trial-phase.md`「記録と修正」で許された範囲か |
 | `patches/` | 新しいファイルを次の 4 つに切り分ける |
 

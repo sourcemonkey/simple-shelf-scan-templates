@@ -192,7 +192,17 @@ def report_section(phase, log, prev, tracked):
         if name in ("Write", "Edit", "NotebookEdit") and inp.get("file_path"):
             g, rel = classify_path(inp["file_path"], tracked)
             groups.setdefault(g, Counter())[rel] += 1
-    out.append("### 書き込んだファイル（Write / Edit）")
+    # trial-guard がヒアドキュメントを Write に置き換えた分（注記は attachment に残る）
+    for e in entries:
+        if e.get("type") != "attachment":
+            continue
+        for m in re.finditer(r'ヒアドキュメントの代わりに Write で書いた（my-app/ から）: ([^\\<"]+)',
+                             json.dumps(e, ensure_ascii=False)):
+            for f in m.group(1).split(", "):
+                if f.strip() and f.strip() != "なし":
+                    g, rel = classify_path(str(ROOT / "my-app" / f.strip()), tracked)
+                    groups.setdefault(g, Counter())[rel] += 1
+    out.append("### 書き込んだファイル（Write / Edit。trial-guard の置き換えを含む）")
     if not groups:
         out.append("- なし")
     for g in ("テンプレート", "patches/", "キット（my-app/ の外）", "リポジトリ外", "フェーズ生成物"):

@@ -26,6 +26,7 @@ Claude Code に「Rails 8（フルスタック・Hotwire）+ MySQL」のアプ�
 │   ├── reset-phase.sh         ← my-app/ を Phase N の直前に戻す
 │   └── init-project.sh        ← 完成した my-app/ を独立したリポジトリとしてコピー
 ├── prompts/trial-phase.md     ← ヘッドレス実行用プロンプト
+├── mods/trial-guard/          ← トライアルの子セッションだけが読み込む mod（拒否される形の書き換え・停止、docs の節の読み出し、結果マーカーの確認）
 ├── patches/                   ← ヘッドレス実行からの申し送り（issue-*.md）
 └── my-app/                    ← 生成するアプリのルート（ここで claude を起動）
     ├── CLAUDE.md              ← プロジェクトのルール（scaffold-only 範囲はコピー時に削除）
